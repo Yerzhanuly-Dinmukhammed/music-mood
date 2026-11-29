@@ -156,8 +156,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 /* board */
 .rows{position:absolute;left:44px;top:130px;width:1010px;display:flex;flex-direction:column;gap:26px}
 .trow{position:relative;height:168px;border:8px solid #000;background:#fff;box-shadow:10px 10px 0 #000;overflow:hidden}
-.trow .fill{position:absolute;left:0;top:0;bottom:0;width:8%;background:var(--tc);transition:width 1.2s cubic-bezier(.2,1,.3,1)}
-.trow .nm{position:absolute;left:24px;top:50%;transform:translateY(-50%);font:400 78px/1 var(--disp);letter-spacing:.04em;color:var(--tt);-webkit-text-stroke:0}
+.trow .fill{position:absolute;left:0;top:0;bottom:0;width:8%;background:var(--tc);opacity:.45;transition:width 1.2s cubic-bezier(.2,1,.3,1)}
+.trow .nm{position:absolute;left:24px;top:50%;transform:translateY(-50%);font:400 78px/1 var(--disp);letter-spacing:.04em;color:var(--tt);background:var(--tc);border:6px solid #000;padding:8px 20px;box-shadow:6px 6px 0 #000;z-index:2}
 .trow .sc{position:absolute;right:26px;top:50%;transform:translateY(-50%);font:400 110px/1 var(--disp);color:#fff;-webkit-text-stroke:9px #000;paint-order:stroke fill}
 .trow .rk{position:absolute;right:190px;top:12px;font:400 34px/1 var(--disp);background:#000;color:var(--yellow);padding:4px 12px}
 .mvp-wrap{position:absolute;right:44px;top:130px;width:450px}
