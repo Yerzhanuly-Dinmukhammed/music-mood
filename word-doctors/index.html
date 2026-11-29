@@ -1,0 +1,986 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>WORD DOCTORS! Unit 8 Review</title>
+<link rel="preconnect" href="https://ntfy.sh">
+<link rel="preconnect" href="https://commons.wikimedia.org">
+<style>
+@font-face{font-family:'Bangers';src:url(fonts/bangers.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'Open Sans';src:url(fonts/opensans.woff2) format('woff2');font-weight:300 800;font-display:swap}
+:root{
+  --red:#ff0033;--yellow:#ffd600;--blue:#0057e7;--pink:#ff69b4;--cyan:#00bfff;--orange:#ff6600;--green:#00cc44;--purple:#8b00ff;
+  --black:#000;--white:#fff;--cream:#fff8e1;
+  --bp:polygon(50% 0%,61% 15%,78% 5%,75% 25%,95% 28%,83% 42%,100% 50%,83% 58%,95% 72%,75% 75%,78% 95%,61% 85%,50% 100%,39% 85%,22% 95%,25% 75%,5% 72%,17% 58%,0% 50%,17% 42%,5% 28%,25% 25%,22% 5%,39% 15%);
+  --disp:'Bangers','Impact',cursive;--body:'Open Sans',system-ui,sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+*{font-variant-numeric:lining-nums !important}
+html,body{height:100%;background:#000;color:#000;font-family:var(--body);overflow:hidden;-webkit-tap-highlight-color:transparent}
+.hidden{display:none !important}
+button{font:inherit;color:inherit;cursor:pointer}
+
+/* ================= DECK ================= */
+#deck{position:fixed;inset:0;background:#000}
+#stage{position:absolute;left:50%;top:50%;width:1600px;height:900px;margin:-450px 0 0 -800px;transform:scale(var(--s,1));transform-origin:center;overflow:hidden;background:#000}
+.slide{position:absolute;inset:0;visibility:hidden;overflow:hidden;background:var(--bg,#ffd600)}
+.slide::before{content:'';position:absolute;inset:0;background-image:radial-gradient(circle,var(--dc,#00bfff) 22%,transparent 24%);background-size:var(--ds,24px) var(--ds,24px);pointer-events:none;z-index:0}
+.slide::after{content:'';position:absolute;inset:0;border:14px solid #000;pointer-events:none;z-index:9}
+.slide.active{visibility:visible;z-index:3;animation:slam .5s cubic-bezier(.2,1.4,.4,1)}
+.slide.leaving{visibility:visible;z-index:2}
+@keyframes slam{0%{transform:scale(1.1) rotate(-1deg);filter:brightness(1.7) saturate(1.4)}100%{transform:none;filter:none}}
+.r{opacity:0;transform:scale(.55) rotate(-4deg)}
+.slide.active .r{animation:pop .5s cubic-bezier(.2,1.6,.4,1) forwards;animation-delay:calc(.1s + var(--i,0)*.07s)}
+@keyframes pop{to{opacity:1;transform:none}}
+.wrap{position:absolute;inset:0;z-index:1}
+.abs{position:absolute}
+.ttl{font:400 120px/.92 var(--disp);letter-spacing:.04em;text-transform:uppercase;color:#fff;-webkit-text-stroke:9px #000;paint-order:stroke fill;text-shadow:9px 9px 0 #000}
+.ttl.y{color:var(--yellow)}.ttl.r2{color:var(--red)}
+.badge{display:inline-block;background:#000;color:var(--yellow);font:400 36px/1 var(--disp);letter-spacing:.06em;padding:9px 22px 7px;border:4px solid #000;transform:rotate(-2deg);text-transform:uppercase}
+.badge.w{background:#fff;color:#000;border-color:#000;box-shadow:6px 6px 0 #000}
+.tag{display:inline-block;border:5px solid #000;background:#fff;font:800 22px/1 var(--body);padding:9px 16px;text-transform:uppercase;letter-spacing:.04em;box-shadow:5px 5px 0 #000}
+.bubble{position:relative;background:#fff;border:7px solid #000;border-radius:36px;padding:26px 36px;box-shadow:12px 12px 0 #000;font:400 52px/1.12 var(--disp);letter-spacing:.03em;text-transform:uppercase}
+.bubble::after{content:'';position:absolute;left:70px;bottom:-44px;border:22px solid transparent;border-top:30px solid #000;border-bottom:0}
+.bubble::before{content:'';position:absolute;left:76px;bottom:-30px;border:16px solid transparent;border-top:24px solid #fff;border-bottom:0;z-index:1}
+.bubble small{display:block;font:800 24px/1.3 var(--body);letter-spacing:.02em;text-transform:none;margin-top:10px}
+.panel{background:#fff;border:7px solid #000;box-shadow:12px 12px 0 #000;padding:22px 28px}
+.bw{display:inline-block;background:#000;clip-path:var(--bp);padding:12px;filter:none}
+.burst{clip-path:var(--bp);background:var(--bc,#ffd600);color:var(--bt,#000);width:100%;height:100%;display:flex;align-items:center;justify-content:center;text-align:center;font:400 44px/1 var(--disp);letter-spacing:.04em;text-transform:uppercase;padding:18%}
+.ph{position:relative;border:7px solid #000;background:var(--pc,#ffd600);overflow:hidden;box-shadow:12px 12px 0 #000}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;filter:grayscale(1) contrast(1.25) brightness(1.35);mix-blend-mode:multiply}
+.ph::after{content:'';position:absolute;inset:0;background:radial-gradient(circle,rgba(0,0,0,.6) 20%,transparent 23%) 0 0/10px 10px;mix-blend-mode:multiply;opacity:.5;pointer-events:none}
+.ph .cr{position:absolute;left:0;bottom:0;z-index:2;background:#000;color:#fff;font:600 13px/1 var(--body);padding:5px 10px;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ft{position:absolute;left:34px;right:34px;bottom:24px;z-index:5;display:flex;justify-content:space-between;font:800 15px/1 var(--body);letter-spacing:.08em;text-transform:uppercase}
+.ft span{background:#000;color:#fff;padding:6px 12px}
+.hd{position:absolute;left:40px;right:40px;top:34px;display:flex;align-items:center;gap:20px;z-index:2}
+.hd .sp{flex:1}
+.timer{display:flex;align-items:center;gap:14px}
+.tb{width:340px;height:34px;border:6px solid #000;background:#fff;overflow:hidden}
+.tb i{display:block;height:100%;background:#000;transform-origin:left;transform:scaleX(1)}
+.tn{font:400 56px/1 var(--disp);min-width:96px;text-align:right;-webkit-text-stroke:6px #000;paint-order:stroke fill;color:#fff}
+
+/* question slide */
+.q-bub{position:absolute;left:44px;top:128px;width:1010px;min-height:236px}
+.q-bub .pr{font:400 34px/1 var(--disp);color:var(--red);letter-spacing:.06em;margin-bottom:10px}
+.q-bub .hd2{font:400 56px/1.1 var(--disp)}
+.q-bub .hd2.long{font-size:46px}
+.q-bub .hd2.xl{font-size:40px}
+.q-opts{position:absolute;left:44px;top:420px;width:1010px;display:grid;grid-template-columns:1fr 1fr;gap:22px 24px}
+.q-opts.two{top:440px}
+.opt{position:relative;border:7px solid #000;box-shadow:9px 9px 0 #000;display:flex;align-items:center;gap:18px;padding:0 20px;min-height:140px;overflow:hidden;font:400 46px/1.05 var(--disp);text-transform:uppercase;letter-spacing:.03em;transition:transform .2s,opacity .3s}
+.opt.lg{font-size:36px}
+.two .opt{min-height:200px;font-size:84px;justify-content:center;text-align:center}
+.two .opt .k{display:none}
+.opt .k{flex:none;width:72px;height:72px;border:6px solid #000;border-radius:50%;background:#fff;color:#000;display:grid;place-items:center;font:400 44px/1 var(--disp)}
+.opt .tx{flex:1}
+.opt .pc{margin-left:auto;font:400 46px/1 var(--disp);-webkit-text-stroke:5px #000;paint-order:stroke fill;color:#fff}
+.opt .bar{position:absolute;left:0;bottom:0;height:16px;background:#000;width:0;transition:width .9s cubic-bezier(.2,1,.3,1)}
+.c0{background:var(--red);color:#fff}.c1{background:var(--blue);color:#fff}.c2{background:var(--yellow);color:#000}.c3{background:var(--green);color:#000}
+.hide-dist .pc,.hide-dist .bar{display:none}
+.opt.win{transform:scale(1.04) rotate(-.6deg);z-index:2;box-shadow:0 0 0 10px #fff,9px 9px 0 10px #000}
+.opt.dim{opacity:.3}
+.q-side{position:absolute;right:44px;top:128px;width:450px}
+.q-side .ph{height:430px}
+.cnt{position:absolute;right:70px;top:610px;width:400px}
+.cnt .bw{width:300px;height:300px;margin-left:50px}
+.cnt .big{font:400 78px/.9 var(--disp)}
+.cnt .sm{display:block;font:400 28px/1 var(--disp);margin-top:6px}
+.q-exp{position:absolute;left:44px;right:44px;bottom:62px;min-height:104px;border:7px solid #000;background:#fff;box-shadow:10px 10px 0 #000;padding:14px 28px;display:none;gap:22px;align-items:center;z-index:6}
+.slide.revealed .q-exp{display:flex;animation:pop .4s cubic-bezier(.2,1.6,.4,1)}
+.q-exp .ans{flex:none;font:400 50px/1 var(--disp);background:var(--green);border:5px solid #000;padding:8px 18px;text-transform:uppercase}
+.q-exp .why{font:700 22px/1.3 var(--body)}
+.q-exp .ru{display:block;font:800 21px/1.3 var(--body);color:var(--blue);margin-top:4px}
+.q-stamp{position:absolute;left:1000px;top:66px;width:200px;height:200px;z-index:7;display:none}
+.slide.revealed .q-stamp{display:block;animation:pop .45s cubic-bezier(.2,1.8,.4,1)}
+.q-stamp .burst{font-size:32px;padding:16%}
+.slide.revealed .cnt{display:none}
+
+/* teams */
+.tm-grid{position:absolute;left:44px;right:44px;top:120px;display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.tm{border:8px solid #000;box-shadow:12px 12px 0 #000;background:var(--tc);color:var(--tt);height:560px;padding:22px;position:relative;overflow:hidden}
+.tm h3{font:400 70px/.95 var(--disp);letter-spacing:.04em;-webkit-text-stroke:0}
+.tm .zone{display:inline-block;margin-top:8px;background:#000;color:#fff;font:400 38px/1 var(--disp);padding:8px 16px;letter-spacing:.06em}
+.tm .src{font:800 20px/1.3 var(--body);margin-top:14px;text-transform:uppercase}
+.tm .num{position:absolute;right:16px;top:12px;font:400 120px/1 var(--disp);-webkit-text-stroke:8px #000;paint-order:stroke fill;color:#fff}
+.tm .mem{margin-top:20px;display:flex;flex-wrap:wrap;gap:8px;align-content:flex-start}
+.tm .mem span{background:#fff;color:#000;border:4px solid #000;font:800 20px/1 var(--body);padding:7px 11px}
+.tm .mem span.cap{background:var(--yellow)}
+.tm .mem span.cap::before{content:'★ '}
+.tm-bar{position:absolute;left:44px;right:44px;bottom:60px;display:flex;align-items:center;gap:22px}
+
+/* join */
+.qrbox{position:absolute;left:70px;top:130px;width:560px;height:560px;background:#fff;border:10px solid #000;box-shadow:14px 14px 0 #000;padding:30px}
+.qrbox svg{width:100%;height:100%;display:block}
+.jurl{position:absolute;left:70px;top:730px;width:560px;text-align:center;font:800 24px/1.2 var(--body);background:#000;color:var(--yellow);padding:10px;word-break:break-all}
+.jn{position:absolute;left:690px;top:120px;width:850px}
+.jn .steps{display:flex;flex-direction:column;gap:20px;margin-top:20px}
+.jn .st{display:flex;align-items:center;gap:20px;background:#fff;border:7px solid #000;box-shadow:10px 10px 0 #000;padding:14px 22px;font:400 54px/1 var(--disp);text-transform:uppercase;letter-spacing:.03em}
+.jn .st b{flex:none;width:78px;height:78px;border-radius:50%;background:var(--red);color:#fff;border:6px solid #000;display:grid;place-items:center;font:400 50px/1 var(--disp)}
+.jn .roster{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px;min-height:120px}
+.jn .roster span{background:#fff;border:5px solid #000;font:800 22px/1 var(--body);padding:8px 13px;animation:pop .35s cubic-bezier(.2,1.6,.4,1)}
+.jc{position:absolute;right:70px;top:30px}
+
+/* rules / intro */
+.rules{position:absolute;left:44px;right:44px;top:150px;display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.rl{border:7px solid #000;box-shadow:10px 10px 0 #000;padding:16px 22px;min-height:250px;position:relative}
+.rl .n{font:400 80px/.8 var(--disp);-webkit-text-stroke:7px #000;paint-order:stroke fill;color:#fff}
+.rl h4{font:400 46px/1 var(--disp);letter-spacing:.03em;margin:6px 0 8px;text-transform:uppercase}
+.rl p{font:700 21px/1.3 var(--body)}
+.rl .x2{position:absolute;right:14px;top:12px;background:#000;color:var(--yellow);font:400 34px/1 var(--disp);padding:6px 14px;transform:rotate(4deg)}
+.pt{position:absolute;left:44px;right:44px;bottom:62px;font:400 40px/1.1 var(--disp);background:#000;color:#fff;padding:12px 22px;letter-spacing:.04em;text-transform:uppercase}
+.pt b{color:var(--yellow);font-weight:400}
+.in-r{position:absolute;left:60px;top:70px}
+.in-t{position:absolute;left:60px;top:330px;width:1000px}
+.in-t .ttl{font-size:150px;line-height:.9}
+.in-sub{position:absolute;left:60px;top:650px;width:960px}
+.in-sub .bubble{font-size:40px;padding:20px 30px}
+.in-ph{position:absolute;right:64px;top:90px;width:480px;height:690px}
+.in-meta{position:absolute;left:330px;top:150px;display:flex;gap:16px;flex-direction:column;align-items:flex-start}
+
+/* duel / pitch */
+.how{position:absolute;left:44px;top:128px;width:860px;display:flex;flex-direction:column;gap:20px}
+.how .step{background:#fff;border:7px solid #000;box-shadow:10px 10px 0 #000;padding:14px 20px;display:flex;gap:18px;align-items:center;font:700 25px/1.25 var(--body)}
+.how .step b{flex:none;font:400 62px/1 var(--disp);width:84px;height:84px;display:grid;place-items:center;background:var(--yellow);border:6px solid #000;border-radius:50%}
+.how .step i{font-style:normal;background:var(--yellow);padding:0 5px}
+.side{position:absolute;right:44px;top:128px;width:640px}
+.bigclock{font:400 220px/.9 var(--disp);color:#fff;-webkit-text-stroke:14px #000;paint-order:stroke fill;text-shadow:12px 12px 0 #000;text-align:center}
+.swap{position:absolute;left:0;right:0;top:300px;text-align:center;z-index:8;display:none}
+.swap.on{display:block;animation:pop .35s cubic-bezier(.2,1.8,.4,1)}
+.swap .bw{width:560px;height:360px}
+.phr{margin-top:20px}
+.phr li{list-style:none;font:800 22px/1.3 var(--body);background:#fff;border:5px solid #000;padding:8px 14px;margin-bottom:10px;box-shadow:6px 6px 0 #000}
+.wordbank{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.wordbank span{background:var(--yellow);border:5px solid #000;font:400 34px/1 var(--disp);padding:6px 14px;letter-spacing:.04em}
+
+/* board */
+.rows{position:absolute;left:44px;top:130px;width:1010px;display:flex;flex-direction:column;gap:26px}
+.trow{position:relative;height:168px;border:8px solid #000;background:#fff;box-shadow:10px 10px 0 #000;overflow:hidden}
+.trow .fill{position:absolute;left:0;top:0;bottom:0;width:8%;background:var(--tc);transition:width 1.2s cubic-bezier(.2,1,.3,1)}
+.trow .nm{position:absolute;left:24px;top:50%;transform:translateY(-50%);font:400 78px/1 var(--disp);letter-spacing:.04em;color:var(--tt);-webkit-text-stroke:0}
+.trow .sc{position:absolute;right:26px;top:50%;transform:translateY(-50%);font:400 110px/1 var(--disp);color:#fff;-webkit-text-stroke:9px #000;paint-order:stroke fill}
+.trow .rk{position:absolute;right:190px;top:12px;font:400 34px/1 var(--disp);background:#000;color:var(--yellow);padding:4px 12px}
+.mvp-wrap{position:absolute;right:44px;top:130px;width:450px}
+.mvp-wrap h4{font:400 56px/1 var(--disp);letter-spacing:.04em;margin-bottom:12px}
+.mvp{list-style:none;display:flex;flex-direction:column;gap:12px}
+.mvp li{display:flex;align-items:center;gap:12px;background:#fff;border:6px solid #000;box-shadow:6px 6px 0 var(--tc,#000);padding:10px 14px;font:800 26px/1 var(--body)}
+.mvp li b{flex:none;width:46px;height:46px;border-radius:50%;background:var(--tc,#ffd600);color:var(--tt,#000);border:5px solid #000;display:grid;place-items:center;font:400 32px/1 var(--disp)}
+.mvp li span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mvp li em{font:400 40px/1 var(--disp);font-style:normal}
+.win-sb{position:absolute;right:90px;top:585px;width:360px;height:270px}
+
+/* word cloud */
+.cloud{position:absolute;left:60px;right:60px;top:300px;height:480px;display:flex;flex-wrap:wrap;gap:6px 26px;align-content:center;justify-content:center}
+.cloud span{font:400 56px/1.05 var(--disp);text-transform:uppercase;color:#fff;-webkit-text-stroke:6px #000;paint-order:stroke fill;text-shadow:5px 5px 0 #000;letter-spacing:.03em}
+
+/* control bar */
+#ctrl{position:absolute;left:50%;bottom:12px;transform:translate(-50%,16px);z-index:50;display:flex;gap:8px;align-items:center;background:rgba(0,0,0,.92);padding:8px 12px;border-radius:14px;opacity:0;transition:.25s;border:3px solid #fff}
+#ctrl.show,#ctrl:hover{opacity:1;transform:translate(-50%,0)}
+#ctrl button{background:#fff;color:#000;border:0;border-radius:8px;padding:8px 14px;font:800 14px/1 var(--body);text-transform:uppercase}
+#ctrl button.tmb{color:#fff}
+#ctrl button.arm{background:var(--red);color:#fff}
+#ctrl .info{color:#fff;font:700 13px/1 var(--body);padding:0 8px;min-width:140px;text-align:center}
+#ctrl .lv{color:#f55;font:800 12px/1 var(--body);letter-spacing:.08em}
+#ctrl .lv.ok{color:#4f4}
+#progress{position:absolute;left:0;top:0;height:6px;background:var(--red);z-index:60;width:0;transition:width .4s}
+#toast{position:absolute;left:50%;top:40%;transform:translate(-50%,-50%) scale(.6);z-index:70;font:400 120px/1 var(--disp);color:#fff;-webkit-text-stroke:10px #000;paint-order:stroke fill;text-shadow:10px 10px 0 #000;opacity:0;pointer-events:none;white-space:nowrap;text-transform:uppercase}
+#toast.on{animation:toast 1.4s ease forwards}
+@keyframes toast{0%{opacity:0;transform:translate(-50%,-50%) scale(.5) rotate(-6deg)}15%{opacity:1;transform:translate(-50%,-50%) scale(1.1) rotate(2deg)}80%{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(0)}100%{opacity:0;transform:translate(-50%,-70%) scale(1)}}
+
+/* title */
+.s-title .hero{position:absolute;left:70px;top:150px}
+.s-title .hero .ttl{font-size:230px;line-height:.86;-webkit-text-stroke:14px #000;text-shadow:14px 14px 0 #000}
+.s-title .sb1{position:absolute;right:90px;top:60px;width:440px;height:440px}
+.s-title .say{position:absolute;left:80px;top:610px;width:860px;font-size:46px}
+.s-title .tph{position:absolute;right:90px;top:595px;width:440px;height:215px}
+
+/* ================= PHONE ================= */
+#phone{position:fixed;inset:0;background:var(--cream);overflow-y:auto;-webkit-overflow-scrolling:touch}
+#phone::before{content:'';position:fixed;inset:0;background-image:radial-gradient(circle,var(--cyan) 18%,transparent 20%);background-size:16px 16px;opacity:.35;pointer-events:none}
+.p-wrap{position:relative;max-width:520px;margin:0 auto;min-height:100%;display:flex;flex-direction:column}
+.p-mast{background:var(--mc,#ffd600);color:var(--mt,#000);border-bottom:6px solid #000;padding:14px 16px;display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:5}
+.p-mast .tn2{font:400 30px/1 var(--disp);letter-spacing:.05em}
+.p-mast .me{margin-left:auto;text-align:right;font:800 13px/1.25 var(--body);text-transform:uppercase}
+.p-mast .me b{font:400 24px/1 var(--disp);letter-spacing:.04em}
+.p-body{flex:1;padding:20px 16px 28px;position:relative}
+.p-foot{display:flex;justify-content:space-between;padding:10px 16px;background:#000;color:#fff;font:800 12px/1 var(--body);letter-spacing:.08em;text-transform:uppercase;position:relative}
+.p-foot .live{display:flex;align-items:center;gap:6px}
+.p-foot .live i{width:9px;height:9px;border-radius:50%;background:#f33;display:inline-block}
+.p-foot .live.ok i{background:#4f4}
+.p-kick{display:inline-block;background:#000;color:var(--yellow);font:400 22px/1 var(--disp);letter-spacing:.08em;padding:6px 12px;margin-bottom:14px;text-transform:uppercase;transform:rotate(-1.5deg)}
+.p-q{font:400 34px/1.1 var(--disp);letter-spacing:.03em;text-transform:uppercase;margin-bottom:16px}
+.p-q.it{background:#fff;border:5px solid #000;box-shadow:6px 6px 0 #000;padding:14px 16px;font-size:28px}
+.p-sub{font:800 14px/1.3 var(--body);text-transform:uppercase;letter-spacing:.04em;margin:-6px 0 14px;color:#333}
+.p-in{width:100%;border:5px solid #000;border-radius:0;background:#fff;padding:14px;font:700 22px/1.2 var(--body);box-shadow:6px 6px 0 #000;margin-bottom:14px;outline:none}
+.p-btn{display:block;width:100%;background:var(--red);color:#fff;border:5px solid #000;box-shadow:6px 6px 0 #000;padding:14px;font:400 32px/1 var(--disp);letter-spacing:.06em;text-transform:uppercase;margin-bottom:16px}
+.p-btn:active{transform:translate(4px,4px);box-shadow:2px 2px 0 #000}
+.p-err{color:var(--red);font:800 14px/1.2 var(--body);min-height:18px;margin:-6px 0 8px}
+.p-note{font:700 14px/1.4 var(--body);color:#222;margin-top:12px}
+.p-opt{display:flex;align-items:center;gap:14px;width:100%;text-align:left;border:5px solid #000;box-shadow:6px 6px 0 #000;padding:14px 14px;margin-bottom:14px;font:400 28px/1.05 var(--disp);letter-spacing:.03em;text-transform:uppercase;min-height:76px;position:relative}
+.p-opt i{flex:none;width:46px;height:46px;border-radius:50%;border:5px solid #000;background:#fff;color:#000;display:grid;place-items:center;font:400 28px/1 var(--disp);font-style:normal}
+.p-opt.lg{font-size:21px}
+.p-opt.sel{outline:6px solid #000;outline-offset:2px;transform:translate(2px,2px);box-shadow:3px 3px 0 #000}
+.p-opt.sel::after{content:'✔';position:absolute;right:14px;top:50%;transform:translateY(-50%);font:900 34px/1 var(--body);color:#000;background:#fff;border:4px solid #000;border-radius:50%;width:44px;height:44px;display:grid;place-items:center}
+.p-opt.ok{background:var(--green)!important;color:#000!important}
+.p-opt.no{opacity:.4}
+.p-opt:disabled{cursor:default}
+.p-opt.own{opacity:.35;background:#ccc!important;color:#000!important}
+.p-res{font:400 36px/1.1 var(--disp);text-transform:uppercase;padding:14px;border:5px solid #000;background:var(--yellow);box-shadow:6px 6px 0 #000;text-align:center;margin-top:8px}
+.p-res.good{background:var(--green)}
+.p-res.bad{background:var(--red);color:#fff}
+.p-card{background:#fff;border:6px solid #000;box-shadow:8px 8px 0 #000;padding:16px;margin-bottom:18px}
+.p-card h3{font:400 30px/1 var(--disp);letter-spacing:.05em;margin-bottom:8px;text-transform:uppercase}
+.p-card p,.p-card li{font:700 16px/1.4 var(--body)}
+.p-card ul{padding-left:20px}
+.p-big{font:400 64px/.95 var(--disp);letter-spacing:.04em;text-transform:uppercase;text-align:center}
+.p-teamfull{position:fixed;inset:0;z-index:20;background:var(--tc);color:var(--tt);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;animation:slam .5s cubic-bezier(.2,1.4,.4,1)}
+.p-teamfull::before{content:'';position:absolute;inset:0;background-image:radial-gradient(circle,rgba(255,255,255,.3) 20%,transparent 22%);background-size:20px 20px}
+.p-teamfull>*{position:relative}
+.p-teamfull .a{font:400 40px/1 var(--disp);letter-spacing:.1em;-webkit-text-stroke:0}
+.p-teamfull .b{font:400 76px/.95 var(--disp);letter-spacing:.04em;margin:8px 0 16px;-webkit-text-stroke:8px #000;paint-order:stroke fill;color:#fff;text-shadow:6px 6px 0 #000}
+.p-teamfull .z{background:#000;color:#fff;font:400 38px/1 var(--disp);padding:10px 18px;letter-spacing:.06em}
+.p-teamfull button{margin-top:26px;background:#fff;color:#000;border:5px solid #000;box-shadow:6px 6px 0 #000;padding:12px 28px;font:400 32px/1 var(--disp);letter-spacing:.06em}
+.p-rank{display:flex;align-items:center;gap:10px;border:5px solid #000;background:#fff;box-shadow:5px 5px 0 #000;padding:10px 12px;margin-bottom:10px;font:400 30px/1 var(--disp);letter-spacing:.04em}
+.p-rank b{flex:none;width:40px;height:40px;border-radius:50%;border:4px solid #000;background:var(--tc);color:var(--tt);display:grid;place-items:center;font:400 24px/1 var(--disp)}
+.p-rank span{flex:1}
+.p-rank em{font-style:normal;font-size:36px}
+.p-rank.me{outline:5px solid #000;outline-offset:2px}
+</style>
+</head>
+<body>
+
+<div id="deck" class="hidden">
+  <div id="stage"></div>
+  <div id="progress"></div>
+  <div id="toast"></div>
+  <div id="ctrl">
+    <button data-c="prev">◀</button>
+    <span class="info" id="cInfo">1 / 1</span>
+    <button data-c="next">▶</button>
+    <button data-c="reveal">Reveal (R)</button>
+    <button data-c="timer">Timer (T)</button>
+    <button data-c="full">Full (F)</button>
+    <button class="tmb" data-c="b0" style="background:#0057e7">+1 A</button>
+    <button class="tmb" data-c="b1" style="background:#8b00ff">+1 F</button>
+    <button class="tmb" data-c="b2" style="background:#ff69b4;color:#000">+1 P</button>
+    <button data-c="reset" id="btnReset">Clear room</button>
+    <span class="lv" id="liveCtrl">OFFLINE</span>
+  </div>
+</div>
+
+<div id="phone" class="hidden">
+  <div class="p-wrap">
+    <div class="p-mast" id="pMast"><span class="tn2" id="pTeam">WORD DOCTORS</span><span class="me" id="pMe">player<br>-</span></div>
+    <div class="p-body" id="pBody"></div>
+    <div class="p-foot"><span>Unit 8 · Review game</span><span class="live" id="pLive"><i></i><span>connecting</span></span></div>
+  </div>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script src="qrcode.js"></script>
+<script>
+{
+/* ======================= CONFIG ======================= */
+const CFG = {
+  authors: 'Group 04-P',
+  PUBLIC_URL: 'https://yerzhanuly-dinmukhammed.github.io/music-mood/word-doctors/',
+  TIMER: 25,          // seconds per quiz question
+  BOSS_TIMER: 30,
+  DUEL: 240,          // seconds for Doctor's Office (swap at half time)
+  PREP: 90,           // seconds for remedy preparation
+  PITCH: 45           // seconds per team pitch
+};
+const APP = 'worddoctors-u8-04p';
+const NTFY = 'https://ntfy.sh/worddoctors-u8-04p-k3v8m2';
+const FIREBASE = {
+  apiKey: "AIzaSyCxV8pYlwBXLfs10A-yAdNaOWNPmz2HSMM",
+  authDomain: "music-mood-e7e6b.firebaseapp.com",
+  databaseURL: "https://music-mood-e7e6b-default-rtdb.europe-west1.firebasedatabase.app",
+  projectId: "music-mood-e7e6b",
+  storageBucket: "music-mood-e7e6b.firebasestorage.app",
+  messagingSenderId: "1090314365995",
+  appId: "1:1090314365995:web:ccd36f41124d0ea4444e6e"
+};
+
+/* ======================= TEAMS ======================= */
+const TEAMS = [
+  {n:'ASPIRIN',    c:'#0057e7', t:'#fff', z:'LEFT SIDE',  L:'A', src:'willow',     fact:'Aspirin comes from willow tree bark'},
+  {n:'FOXGLOVE',   c:'#8b00ff', t:'#fff', z:'MIDDLE',     L:'F', src:'foxglove',   fact:'Poisonous plant, but it gives us a heart medicine'},
+  {n:'PERIWINKLE', c:'#ff69b4', t:'#000', z:'RIGHT SIDE', L:'P', src:'periwinkle', fact:'A plant behind anti-cancer drugs'}
+];
+
+/* ======================= PHOTOS (Wikimedia Commons, free licences) ======================= */
+const PH = {
+  garden:    {f:'Marburg Alter Botanischer Garten Heilpflanzenbeete 01.jpg', by:'Heinrich Stürzl', lic:'CC BY-SA 4.0'},
+  willow:    {f:'Salix-alba-Chermesina-bark-2010-02-11.jpg', by:'Sten Porse', lic:'CC BY-SA 3.0'},
+  foxglove:  {f:'Digitalis purpurea RF.jpg', by:'Robert Flogaus-Faust', lic:'CC BY 4.0'},
+  periwinkle:{f:'Catharanthus roseus24 08 2012 (2).JPG', by:'Joydeep', lic:'CC BY-SA 3.0'},
+  aspirin:   {f:'Regular strength enteric coated aspirin tablets.jpg', by:'Ragesoss', lic:'CC BY-SA 4.0'},
+  hands:     {f:'Washing hands with soap (1).jpg', by:'Beat Ruest', lic:'CC BY-SA 4.0'},
+  steth:     {f:'Female doctor listens to the patient using a stethoscope closeup.jpg', by:'Shixart1985', lic:'CC BY 2.0'},
+  honey:     {f:'Honey jars.jpg', by:'Deerpeter', lic:'CC BY-SA 4.0'},
+  surgery:   {f:'Cardiac surgery operating room.jpg', by:'Pfree2014', lic:'CC BY-SA 4.0'},
+  pills:     {f:'Medicine Drug Pills on Plate.png', by:'epSos .de', lic:'CC BY 2.0'}
+};
+
+/* ======================= ROUNDS ======================= */
+const RN = {
+  1:{n:'TRIAGE',            sub:'WORD → MEANING',                bg:'#ffd600', dc:'#00bfff', pc:'#ff0033', img:'pills',   d:'Read the meaning. Pick the right word. Fast!', min:5},
+  2:{n:'ODD ONE OUT',       sub:'WHICH ONE DOES NOT BELONG?',    bg:'#ff69b4', dc:'#ffd600', pc:'#ffd600', img:'surgery', d:'One item spoils the group. Find it!', min:4},
+  3:{n:'BECAUSE or SO?',    sub:'REASON · PURPOSE',              bg:'#00bfff', dc:'#ffffff', pc:'#ff0033', img:'aspirin', d:'because · since · so that. Reason or purpose?', min:4},
+  4:{n:"DOCTOR'S OFFICE",   sub:'SPEAK IN PAIRS',                bg:'#ff0033', dc:'#ffd600', pc:'#00bfff', img:'steth',   d:'Your phone gives you a role. Talk like real doctors!', min:5},
+  5:{n:"GRANDMA'S REMEDY",  sub:'TEAM PITCH + CROSS-TEAM VOTE',  bg:'#ff6600', dc:'#ffd600', pc:'#00cc44', img:'honey',   d:'Invent a funny remedy. Pitch it. Win the vote.', min:5},
+  6:{n:'BOSS ROUND',        sub:'TRUE or MYTH · DOUBLE POINTS',  bg:'#8b00ff', dc:'#ff69b4', pc:'#ffd600', img:'hands',   d:'Facts from the lectures. Every point counts x2.', min:4}
+};
+
+/* ======================= QUESTIONS ======================= */
+const Q = {
+  warm:{kind:'poll', r:0, prompt:'You feel a cold coming. What do you do FIRST?', opts:['Drink tea with honey','Take a pill','Go to a doctor','Sleep and wait']},
+
+  r1_0:{kind:'quiz', r:1, prompt:'Which word means…', head:'things that make us feel better', opts:['remedies','symptoms','variables','approval'], ans:0, img:'honey',
+        why:'Remedies are things that make us feel better, like tea with honey for a cold.', ru:'remedies = средства лечения'},
+  r1_1:{kind:'quiz', r:1, prompt:'Which word means…', head:'causing harm when you eat it', opts:['predictable','poisonous','harmless','logical'], ans:1, img:'foxglove',
+        why:'Foxglove is poisonous, yet a heart medicine is made from it.', ru:'poisonous = ядовитый'},
+  r1_2:{kind:'quiz', r:1, prompt:'Which word means…', head:'factors that can change', opts:['symptoms','variables','remedies','conditions'], ans:1,
+        why:'Plant medicines are hard to study: soil, harvest time and nearby plants are all variables.', ru:'variables = переменные, факторы'},
+  r1_3:{kind:'quiz', r:1, prompt:'Which word means…', head:'the feeling when something unpleasant stops', opts:['release','relief','approval','coincidence'], ans:1,
+        why:'Relief is the feeling when pain or worry stops. To release is to let something out, like stress.', ru:'relief = облегчение'},
+  r1_4:{kind:'quiz', r:1, prompt:'Which word means…', head:'two things happening at the same time, by chance', opts:['condition','procedure','coincidence','version'], ans:2,
+        why:'Some scientists say the improvement after a placebo is just a coincidence.', ru:'coincidence = совпадение'},
+  r1_5:{kind:'quiz', r:1, prompt:'Which word means…', head:'people who study something to find new facts', opts:['researchers','remedies','devices','symptoms'], ans:0,
+        why:'Researchers study plants to find new drugs.', ru:'researchers = исследователи'},
+
+  r2_0:{kind:'quiz', r:2, prompt:'Which one does NOT belong?', head:'A ____ might be a symptom of an illness.', opts:['cough','placebo','headache','fever'], ans:1, img:'pills',
+        why:'Cough, headache and fever are symptoms. A placebo is a treatment with no real medicine.', ru:'symptom = симптом, placebo = плацебо'},
+  r2_1:{kind:'quiz', r:2, prompt:'Which word does NOT belong?', head:'surgery · injury · recovery · ____', opts:['surgery','injury','recovery','version'], ans:3, img:'surgery',
+        why:'Surgery, injury and recovery are all about health. Version is not.', ru:'surgery = операция, injury = травма, recovery = выздоровление'},
+  r2_2:{kind:'quiz', r:2, prompt:'Which word does NOT fit?', head:'This idea is widely ____.', opts:['believed','reported','restored','known'], ans:2,
+        why:'Widely believed, reported and known are natural chunks. We restore buildings or services, not ideas.', ru:'widely = широко'},
+  r2_3:{kind:'quiz', r:2, prompt:'Which word does NOT mean "get better"?', head:'heal · recover · improve · ____', opts:['heal','recover','improve','poison'], ans:3,
+        why:'Heal, recover and improve are about getting better. To poison is to harm.', ru:'heal = исцелять, recover = выздоравливать'},
+  r2_4:{kind:'quiz', r:2, prompt:'Which chunk is NOT correct?', head:'Find the wrong word chunk.', opts:['take medicine','break a record','take a rule','break your leg'], ans:2,
+        why:'We break a rule, but we take medicine. Always learn words in chunks!', ru:'break a rule = нарушить правило'},
+  r2_5:{kind:'quiz', r:2, prompt:'Which one does NOT belong?', head:'Henry is addicted to ____.', opts:['health','video games','coffee','chocolate'], ans:0,
+        why:'Addicted = unable to stop using or doing something. Games, coffee and chocolate fit; health does not.', ru:'addicted = зависимый'},
+
+  r3_0:{kind:'quiz', r:3, prompt:'Choose the best word.', head:'Scientists study plants ____ they can develop new drugs.', opts:['so that','because','but','or'], ans:0, img:'aspirin',
+        why:'PURPOSE: so (that) explains what they want to achieve.', ru:'so that = чтобы'},
+  r3_1:{kind:'quiz', r:3, prompt:'Choose the best word.', head:'Many people prefer plant-based medicines ____ they are more natural.', opts:['so that','since','but','unless'], ans:1,
+        why:'REASON: since (or because) explains why people prefer them.', ru:'since = так как, поскольку'},
+  r3_2:{kind:'quiz', r:3, prompt:'Choose the best word.', head:'____ I had a headache, I took some aspirin.', opts:['Because','So that','Although','But'], ans:0,
+        why:'REASON: because I had a headache is why I took aspirin.', ru:'because = потому что'},
+  r3_3:{kind:'tf', r:3, prompt:'Reason or purpose?', head:'Scientists identify chemicals in plants so that they can reproduce them.', opts:['REASON','PURPOSE'], ans:1,
+        why:'PURPOSE: so that = in order to. They identify chemicals in order to reproduce them.', ru:'reproduce = воспроизводить'},
+  r3_4:{kind:'tf', r:3, prompt:'Reason or purpose?', head:'Because plants are affordable, many people use them as remedies.', opts:['REASON','PURPOSE'], ans:0,
+        why:'REASON: because explains why many people use plants as remedies.', ru:'affordable = доступный по цене'},
+  r3_5:{kind:'quiz', r:3, prompt:'Finish the sentence.', head:'Plants can be difficult to study since ____.', opts:['there are many variables involved','so they can heal people','so that they cost less','they study the plant'], ans:0,
+        why:'REASON: since there are many variables involved explains why plants are difficult to study.', ru:'involved = задействованный'},
+
+  r5_v:{kind:'tv', r:5, prompt:"Which team's remedy was the best? You cannot vote for your own team.", opts:['ASPIRIN','FOXGLOVE','PERIWINKLE']},
+
+  r6_0:{kind:'tf', r:6, w:2, tm:CFG.BOSS_TIMER, prompt:'True or myth?', head:'Aspirin comes from a chemical found in willow tree bark.', opts:['TRUE','MYTH'], ans:0, img:'willow',
+        why:'TRUE. Aspirin comes from willow bark. Many older medicines were based on plants.', ru:'bark = кора дерева'},
+  r6_1:{kind:'tf', r:6, w:2, tm:CFG.BOSS_TIMER, prompt:'True or myth?', head:'A placebo is a strong, real medicine.', opts:['TRUE','MYTH'], ans:1,
+        why:'MYTH. A placebo contains no real medicine, but patients often report an improvement.', ru:'placebo = плацебо'},
+  r6_2:{kind:'tf', r:6, w:2, tm:CFG.BOSS_TIMER, prompt:'True or myth?', head:'Plant-based medicines get government approval faster than synthetic medicines.', opts:['TRUE','MYTH'], ans:1,
+        why:'MYTH. The process is especially difficult with plant-based medicines because there are many variables.', ru:'approval = одобрение, разрешение'},
+  r6_3:{kind:'tf', r:6, w:2, tm:CFG.BOSS_TIMER, prompt:'True or myth?', head:'Foxglove is poisonous, but it is used to make a heart medicine.', opts:['TRUE','MYTH'], ans:0, img:'foxglove',
+        why:'TRUE. Plants contain harmful and helpful chemicals. Scientists reproduce the useful one in a laboratory.', ru:'harmful = вредный'},
+  r6_4:{kind:'tf', r:6, w:2, tm:CFG.BOSS_TIMER, prompt:'True or myth?', head:'Semmelweis made doctors wash their hands in disinfectant, and the death rate quickly decreased.', opts:['TRUE','MYTH'], ans:0, img:'hands',
+        why:'TRUE. In the 1840s he insisted on disinfectant hand washing and the death rate quickly decreased.', ru:'disinfectant = дезинфицирующее средство'},
+  r6_5:{kind:'tf', r:6, w:2, tm:CFG.BOSS_TIMER, prompt:'True or myth?', head:'We catch colds because of cold weather.', opts:['TRUE','MYTH'], ans:1,
+        why:'MYTH. Colds are caused by viruses, not by cold weather.', ru:'viruses = вирусы'},
+
+  word:{kind:'word', prompt:'ONE WORD: how was this review game?'}
+};
+const RQ = r => Object.keys(Q).filter(k => k.startsWith('r' + r + '_') && Q[k].kind !== 'tv');
+const SCORED = Object.keys(Q).filter(k => Q[k].ans != null);
+const LET = 'ABCD';
+const SCEN = [
+  'You have a cough and a sore throat. You feel tired.',
+  'You broke your foot playing football. You had surgery and you are in a lot of pain.',
+  'You cannot stop using your phone. Your friends say you are addicted.',
+  'A bee stung you in the garden. The sting is red and it hurts.',
+  'You cannot sleep because you are stressed before an exam.',
+  'You have a stomachache after eating too fast.'
+];
+
+/* deck order */
+const DECK = [{t:'title'},{t:'join'},{t:'teams'},{t:'rules'},{t:'q',q:'warm'}];
+[1,2,3].forEach(r => { DECK.push({t:'intro', r}); RQ(r).forEach(q => DECK.push({t:'q', q})); if (r !== 2) DECK.push({t:'board', n:r === 1 ? 'AFTER ROUND 1' : 'AFTER ROUND 3'}); });
+DECK.push({t:'intro', r:4}, {t:'duel'}, {t:'intro', r:5}, {t:'prep'}, {t:'pitch'}, {t:'q', q:'r5_v'}, {t:'board', n:'BEFORE THE BOSS'});
+DECK.push({t:'intro', r:6}); RQ(6).forEach(q => DECK.push({t:'q', q}));
+DECK.push({t:'final'}, {t:'word'}, {t:'end'});
+
+/* ======================= HELPERS ======================= */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store = { get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v) } catch { return d } },
+                set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)) } catch {} } };
+const rid = () => Math.random().toString(36).slice(2, 9);
+const IMG = (f, w = 1400) => `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(f)}?width=${w}`;
+const mmss = s => Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
+function ph(key, cls = '', style = '', pc) {
+  const p = PH[key]; if (!p) return '';
+  return `<figure class="ph ${cls}" style="${pc ? '--pc:' + pc + ';' : ''}${style}"><img src="${IMG(p.f)}" alt="" referrerpolicy="no-referrer" onerror="this.style.display='none'"><figcaption class="cr">Photo: ${esc(p.by)} · ${esc(p.lic)} · Wikimedia Commons</figcaption></figure>`;
+}
+const burst = (txt, bc, bt, w, h, cls = '', st = '') => `<div class="bw ${cls}" style="width:${w}px;height:${h}px;${st}"><div class="burst" style="--bc:${bc};--bt:${bt}">${txt}</div></div>`;
+
+/* ======================= REALTIME: Firebase (primary) · ntfy.sh (fallback) ======================= */
+let fbDb = null, fbOff = 0;
+function fb() {
+  if (!FIREBASE || !window.firebase) return false;
+  try { if (!fbDb) { firebase.initializeApp(FIREBASE); fbDb = firebase.database(); fbDb.ref('.info/serverTimeOffset').on('value', x => fbOff = x.val() || 0) } } catch { return false }
+  return true;
+}
+const pub = obj => {
+  obj.app = APP;
+  const s = JSON.stringify(obj); if (s.length > 3900) return Promise.resolve();
+  if (fb()) return fbDb.ref('msgs').push({m: s, ts: firebase.database.ServerValue.TIMESTAMP}).catch(() => {});
+  return fetch(NTFY, {method:'POST', body: s}).catch(() => {});
+};
+function sub(onMsg, onState, hours = 3) {
+  const take = (o, ts) => { if (o && o.app === APP) onMsg(o, ts) };
+  if (fb()) {
+    fbDb.ref('msgs').orderByChild('ts').startAt(Date.now() + fbOff - hours * 36e5)
+      .on('child_added', x => { const v = x.val(); try { take(JSON.parse(v.m), v.ts || Date.now()) } catch {} });
+    fbDb.ref('.info/connected').on('value', x => onState(!!x.val()));
+    return;
+  }
+  let es, retry = 0;
+  const open = () => {
+    es = new EventSource(`${NTFY}/sse?since=${hours}h`);
+    es.onopen = () => { retry = 0; onState(true) };
+    es.onmessage = e => { try { const m = JSON.parse(e.data); if (m.event === 'message') take(JSON.parse(m.message), m.time * 1000) } catch {} };
+    es.onerror = () => { onState(false); es.close(); setTimeout(open, Math.min(8000, 1000 * ++retry)) };
+  };
+  open();
+}
+
+/* ======================= ROUTER ======================= */
+const isPhone = location.hash === '#join';
+const QUIET = matchMedia('(pointer:coarse)').matches && Math.min(screen.width, screen.height) < 700;
+$(isPhone ? '#phone' : '#deck').classList.remove('hidden');
+addEventListener('hashchange', () => location.reload());
+isPhone ? initPhone() : initDeck();
+
+/* ======================= DECK ======================= */
+function initDeck() {
+  const stage = $('#stage');
+  const foot = (i, n) => `<div class="ft"><span>WORD DOCTORS · UNIT 8 · TRADITIONAL AND MODERN MEDICINE</span><span>${esc(CFG.authors)} · ${String(i + 1).padStart(2, '0')} / ${n}</span></div>`;
+
+  /* ---- slide builders ---- */
+  const B = {
+    title: () => ({cls:'s-title', st:'idle', style:'--bg:#ffd600;--dc:#00bfff', min:1, html:`
+      <div class="wrap">
+        <div class="abs r" style="--i:0;left:70px;top:70px"><span class="badge">Unit 8 · Final review</span></div>
+        <div class="hero r" style="--i:1"><div class="ttl">WORD<br>DOCTORS!</div></div>
+        <div class="sb1 r" style="--i:3">${burst('3 TEAMS<br>6 ROUNDS<br>1 CHAMPION', '#ff0033', '#fff', 440, 440)}</div>
+        <div class="say bubble r" style="--i:4">Traditional &amp; modern medicine<small>Get your phone ready. Everybody plays!</small></div>
+        ${ph('garden', 'tph r', '--i:5;', '#00bfff')}
+      </div>`}),
+    join: () => ({id:'s-join', st:'idle', style:'--bg:#00bfff;--dc:#fff', min:1, html:`
+      <div class="wrap">
+        <div class="abs r" style="--i:0;left:70px;top:44px"><span class="badge">Join the game</span></div>
+        <div class="qrbox r" style="--i:1" id="qrBig"></div>
+        <div class="jurl r" style="--i:2" id="joinUrl"></div>
+        <div class="jn">
+          <div class="ttl r" style="--i:2;font-size:100px">SCAN &amp; PLAY!</div>
+          <div class="steps">
+            <div class="st r" style="--i:3"><b>1</b>Scan the QR code</div>
+            <div class="st r" style="--i:4"><b>2</b>Type your name</div>
+            <div class="st r" style="--i:5"><b>3</b>Get your team colour!</div>
+          </div>
+          <div class="roster" id="roster"></div>
+        </div>
+        <div class="jc r" style="--i:6">${burst('<span id="cJoined" style="font-size:84px;line-height:.9">0</span><br><span style="font-size:26px">PLAYERS</span>', '#ffd600', '#000', 270, 270)}</div>
+      </div>`}),
+    teams: () => ({id:'s-teams', st:'teams', style:'--bg:#ffd600;--dc:#ff0033', min:2, html:`
+      <div class="wrap">
+        <div class="hd"><span class="badge r" style="--i:0">Meet your teams</span><span class="sp"></span>
+          <div class="timer r" style="--i:1"><div class="tb"><i></i></div><span class="tn">1:00</span></div></div>
+        <div class="tm-grid">${TEAMS.map((t, i) => `
+          <div class="tm r" style="--i:${i + 1};--tc:${t.c};--tt:${t.t}">
+            <h3>TEAM<br>${t.n}</h3><span class="zone">${t.z}</span>
+            <div class="src">${esc(t.fact)}</div>
+            <div class="num" data-cnt="${i}">0</div>
+            <div class="mem" data-mem="${i}"></div>
+          </div>`).join('')}</div>
+        <div class="tm-bar"><div class="bubble r" style="--i:5;font-size:40px;padding:14px 28px">Find your colour. Move to your zone. Press T for 60 seconds!</div></div>
+      </div>`, tm:60}),
+    rules: () => ({st:'idle', style:'--bg:#fff8e1;--dc:#ffd600', min:1, html:`
+      <div class="wrap">
+        <div class="hd"><span class="badge r" style="--i:0">How it works</span></div>
+        <div class="rules">${[1,2,3,4,5,6].map((r, k) => {
+          const bg = ['#ffd600','#ff69b4','#00bfff','#ff0033','#ff6600','#8b00ff'][k], tx = [0,0,0,1,0,1][k];
+          return `<div class="rl r" style="--i:${k + 1};background:${bg};color:${tx ? '#fff' : '#000'}"><div class="n">${r}</div><h4>${esc(RN[r].n)}</h4><p>${esc(RN[r].d)}</p>${r === 6 ? '<span class="x2">x2</span>' : ''}</div>`;
+        }).join('')}</div>
+        <div class="pt r" style="--i:8">1 correct answer = <b>1 point</b> for your team · speaking rounds: <b>+1</b> from the judges · best team wins!</div>
+      </div>`}),
+    intro: d => { const R = RN[d.r]; return {cls:'s-intro', st:'idle', style:`--bg:${R.bg};--dc:${R.dc}`, min:R.min, html:`
+      <div class="wrap">
+        <div class="in-r r" style="--i:0">${burst('ROUND<br><span style="font-size:96px">' + d.r + '</span>', '#fff', '#000', 230, 230)}</div>
+        <div class="in-t"><div class="ttl r" style="--i:1">${esc(R.n)}</div></div>
+        <div class="in-sub r" style="--i:2"><div class="bubble">${esc(R.d)}<small>${esc(R.sub)}${d.r === 6 ? '' : ' · ' + (RQ(d.r).length ? RQ(d.r).length + ' questions' : 'live round')}</small></div></div>
+        ${ph(R.img, 'in-ph r', '--i:3;', R.pc)}
+        <div class="in-meta r" style="--i:4"><span class="badge w">≈ ${R.min} min</span>${d.r === 6 ? '<span class="badge">DOUBLE POINTS</span>' : ''}</div>
+      </div>`} },
+    q: d => { const q = Q[d.q], R = RN[q.r] || {n:'WARM-UP', bg:'#fff8e1', dc:'#ffd600', pc:'#ffd600'}, two = q.opts.length === 2;
+      const tmo = q.tm || CFG.TIMER, head = q.head || q.prompt, long = head.length > 70 ? (head.length > 95 ? 'xl' : 'long') : '';
+      const scored = q.ans != null;
+      return {cls:'s-q', st:'q', q:d.q, style:`--bg:${R.bg};--dc:${R.dc}`, min:.6, html:`
+      <div class="wrap">
+        <div class="hd"><span class="badge r" style="--i:0">${q.r ? 'Round ' + q.r + ' · ' + esc(R.n) : 'Warm-up'}</span>
+          ${q.r && q.kind !== 'tv' ? `<span class="tag r" style="--i:1" data-qn></span>` : ''}${q.w === 2 ? '<span class="badge r" style="--i:1;background:#ffd600;color:#000">x2</span>' : ''}<span class="sp"></span>
+          ${scored ? `<div class="timer r" style="--i:2"><div class="tb"><i></i></div><span class="tn">${tmo}</span></div>` : ''}</div>
+        <div class="q-bub bubble r" style="--i:1">${q.head ? `<div class="pr">${esc(q.prompt)}</div><div class="hd2 ${long}">${esc(head)}</div>` : `<div class="hd2" style="font-size:60px">${esc(q.prompt)}</div>`}</div>
+        <div class="q-opts ${two ? 'two' : ''} ${scored || q.kind === 'tv' ? 'hide-dist' : ''}">${q.opts.map((o, i) => {
+          const c = q.kind === 'tv' ? '' : two ? (q.opts[0] === 'TRUE' || q.opts[0] === 'REASON' ? (q.opts[0] === 'TRUE' ? ['c3','c0'][i] : ['c0','c1'][i]) : 'c' + i) : 'c' + i;
+          const st = q.kind === 'tv' ? `background:${TEAMS[i].c};color:${TEAMS[i].t}` : '';
+          return `<div class="opt ${c} ${o.length > 22 ? 'lg' : ''} r" style="--i:${i + 2};${st}" data-o="${i}"><span class="k">${LET[i]}</span><span class="tx">${esc(o)}</span><span class="pc">0%</span><div class="bar"></div></div>`;
+        }).join('')}</div>
+        <div class="q-side r" style="--i:3">${q.img ? ph(q.img, '', '', R.pc) : ''}</div>
+        <div class="cnt r" style="--i:4">${burst('<div><div class="big" data-n>0</div><span class="sm">of <span data-N>0</span> answered</span></div>', '#ffd600', '#000', 300, 300)}</div>
+        ${scored ? `<div class="q-stamp">${burst('CORRECT!', '#00cc44', '#000', 200, 200)}</div>
+        <div class="q-exp"><span class="ans" data-ans></span><div class="why"><span data-why></span><span class="ru" data-ru></span></div></div>` :
+        q.kind === 'tv' ? `<div class="q-stamp">${burst('WINNER!', '#00cc44', '#000', 200, 200)}</div><div class="q-exp"><span class="ans" data-ans></span><div class="why"><span data-why></span></div></div>` : ''}
+      </div>`, tm: scored ? tmo : 0} },
+    board: d => ({id:'', cls:'s-board', st:'board', style:'--bg:#00cc44;--dc:#ffd600', min:1, html:`
+      <div class="wrap">
+        <div class="hd"><span class="badge r" style="--i:0">Scoreboard</span><span class="tag r" style="--i:1">${esc(d.n)}</span></div>
+        <div class="rows">${TEAMS.map((t, i) => `<div class="trow r" style="--i:${i + 1};--tc:${t.c};--tt:${t.t}" data-t="${i}"><div class="fill"></div><div class="nm">${t.n}</div><div class="rk"></div><div class="sc">0</div></div>`).join('')}</div>
+        <div class="mvp-wrap r" style="--i:4"><h4 class="ttl" style="font-size:60px;-webkit-text-stroke:6px #000;text-shadow:5px 5px 0 #000">TOP DOCTORS</h4><ul class="mvp"></ul></div>
+        <div class="abs r" style="--i:5;left:44px;top:700px;width:1010px"><div class="bubble" style="font-size:40px;padding:14px 28px">Points = correct answers + judge bonus points</div></div>
+      </div>`}),
+    duel: () => ({id:'s-duel', st:'duel', style:'--bg:#ff0033;--dc:#ffd600', min:5, tm:CFG.DUEL, html:`
+      <div class="wrap">
+        <div class="hd"><span class="badge r" style="--i:0;background:#fff;color:#000">Round 4 · Doctor's Office</span><span class="sp"></span></div>
+        <div class="how">
+          <div class="step r" style="--i:1"><b>1</b><span>Look at your phone: you are <i>DOCTOR</i> or <i>PATIENT</i>, and you see your partner.</span></div>
+          <div class="step r" style="--i:2"><b>2</b><span><i>DOCTOR</i> asks about <i>symptoms</i>, names the <i>condition</i>, and gives a <i>remedy</i> with <i>because / so that</i>.</span></div>
+          <div class="step r" style="--i:3"><b>3</b><span><i>PATIENT</i> answers. Do not understand? Ask: <i>"Could you explain what you mean by…?"</i></span></div>
+          <div class="step r" style="--i:4"><b>4</b><span>At <i>SWAP!</i> change roles. Judges give team points!</span></div>
+        </div>
+        <div class="side">
+          <div class="bigclock r" style="--i:2" data-clock>${mmss(CFG.DUEL)}</div>
+          <div class="phr r" style="--i:3"><ul>
+            <li>Could you explain what you mean by…?</li>
+            <li>Are you saying that…?</li>
+            <li>I'm not quite clear what you mean. Could you go over this again?</li></ul>
+            <div class="wordbank"><span>symptoms</span><span>condition</span><span>remedy</span><span>relief</span><span>heal</span><span>harmless</span><span>recovery</span></div></div>
+        </div>
+        <div class="swap" data-swap>${burst('SWAP<br>ROLES!', '#ffd600', '#000', 560, 360)}</div>
+        <div class="timer abs" style="right:44px;top:34px;display:none"><div class="tb"><i></i></div><span class="tn">0</span></div>
+      </div>`}),
+    prep: () => ({id:'s-prep', st:'idle', style:'--bg:#ff6600;--dc:#ffd600', min:2, tm:CFG.PREP, html:`
+      <div class="wrap">
+        <div class="hd"><span class="badge r" style="--i:0">Round 5 · Prepare</span><span class="sp"></span></div>
+        <div class="how">
+          <div class="step r" style="--i:1"><b>1</b><span>In your team, invent a <i>funny grandma remedy</i> for a problem (a cold, a sting, hiccups, no sleep…).</span></div>
+          <div class="step r" style="--i:2"><b>2</b><span>Use the pattern: <i>"If you have ___, ___ because ___."</i></span></div>
+          <div class="step r" style="--i:3"><b>3</b><span>Add a purpose with <i>so that</i>, and use 3 unit words: <i>remedy, symptoms, relief, heal, harmless, poisonous…</i></span></div>
+          <div class="step r" style="--i:4"><b>4</b><span>Your <i>captain</i> (★) pitches it in 45 seconds. Everyone helps!</span></div>
+        </div>
+        <div class="side">
+          <div class="bigclock r" style="--i:2" data-clock>${mmss(CFG.PREP)}</div>
+          <div class="r" style="--i:3;margin-top:24px">${ph('honey', '', 'height:260px', '#00cc44')}</div>
+        </div>
+      </div>`}),
+    pitch: () => ({id:'s-pitch', st:'pitch', style:'--bg:#ff6600;--dc:#fff', min:3, tm:CFG.PITCH, html:`
+      <div class="wrap">
+        <div class="hd"><span class="badge r" style="--i:0">Round 5 · Pitch time</span><span class="sp"></span></div>
+        <div class="tm-grid" style="top:170px">${TEAMS.map((t, i) => `
+          <div class="tm r" style="--i:${i + 1};--tc:${t.c};--tt:${t.t};height:430px"><h3>TEAM<br>${t.n}</h3><span class="zone">PITCH ${i + 1}</span>
+          <div class="src" style="font-size:24px">Captain speaks · 45 seconds</div></div>`).join('')}</div>
+        <div class="bigclock abs r" style="--i:4;left:0;right:0;top:640px;font-size:170px" data-clock>${mmss(CFG.PITCH)}</div>
+        <div class="abs r" style="--i:5;left:44px;top:640px"><div class="bubble" style="font-size:36px;width:520px;padding:14px 24px">Press T for each team. Listen well. You vote next!</div></div>
+      </div>`}),
+    final: () => ({id:'s-final', cls:'s-board s-final', st:'board', style:'--bg:#ffd600;--dc:#ff0033', min:1.5, html:`
+      <div class="wrap">
+        <div class="hd"><span class="badge r" style="--i:0">Final results</span></div>
+        <div class="rows">${TEAMS.map((t, i) => `<div class="trow r" style="--i:${i + 1};--tc:${t.c};--tt:${t.t}" data-t="${i}"><div class="fill"></div><div class="nm">${t.n}</div><div class="rk"></div><div class="sc">0</div></div>`).join('')}</div>
+        <div class="mvp-wrap r" style="--i:4"><h4 class="ttl" style="font-size:60px;-webkit-text-stroke:6px #000;text-shadow:5px 5px 0 #000">TOP DOCTORS</h4><ul class="mvp"></ul></div>
+        <div class="win-sb r" style="--i:5" id="winSb"></div>
+        <div class="abs r" style="--i:6;left:44px;top:700px;width:1010px"><div class="bubble" id="winTxt" style="font-size:44px;padding:14px 28px">Waiting for the final answer…</div></div>
+      </div>`}),
+    word: () => ({id:'s-word', st:'word', style:'--bg:#00bfff;--dc:#ffd600', min:1, html:`
+      <div class="wrap">
+        <div class="hd"><span class="badge r" style="--i:0">Last question</span></div>
+        <div class="abs r" style="--i:1;left:60px;top:120px;width:1480px"><div class="bubble" style="font-size:64px">One word: how was this review game?</div></div>
+        <div class="cloud" id="cloud"></div>
+      </div>`}),
+    end: () => ({cls:'s-end', st:'idle', style:'--bg:#ff0033;--dc:#ffd600', min:0, html:`
+      <div class="wrap">
+        <div class="abs r" style="--i:0;left:0;right:0;top:170px;text-align:center"><div class="ttl y" style="font-size:210px">THANK YOU,<br>DOCTORS!</div></div>
+        <div class="abs r" style="--i:2;left:0;right:0;top:700px;text-align:center"><span class="badge w" style="font-size:42px">Good luck in the final exam!</span></div>
+      </div>`})
+  };
+
+  /* ---- build slides ---- */
+  const slides = DECK.map((d, i) => {
+    const o = B[d.t](d), el = document.createElement('section');
+    el.className = 'slide ' + (o.cls || ''); if (o.id) el.id = o.id; el.dataset.st = o.st; if (o.q) el.dataset.q = o.q;
+    el.dataset.min = o.min || 0; if (o.tm) el.dataset.tm = o.tm; el.dataset.type = d.t; el.setAttribute('style', o.style || '');
+    el.innerHTML = o.html + foot(i, DECK.length); stage.appendChild(el);
+    $$('.r', el).forEach((e, k) => { if (!e.style.getPropertyValue('--i')) e.style.setProperty('--i', k) });
+    return el;
+  });
+  /* question counters per round */
+  [1,2,3,6].forEach(r => { const ids = RQ(r); ids.forEach((q, k) => { const s = slides.find(x => x.dataset.q === q), t = s && $('[data-qn]', s); if (t) t.textContent = (k + 1) + ' / ' + ids.length }) });
+
+  /* ---- QR ---- */
+  const local = location.protocol === 'file:' && !CFG.PUBLIC_URL;
+  const base = (CFG.PUBLIC_URL || location.href.split('#')[0]);
+  const joinUrl = base.replace(/#.*$/, '') + '#join';
+  $('#joinUrl').textContent = joinUrl.replace(/^https?:\/\//, '');
+  try { const q = qrcode(0, 'M'); q.addData(joinUrl); q.make(); $('#qrBig').innerHTML = q.createSvgTag({cellSize: 8, margin: 0, scalable: true}) } catch { $('#qrBig').textContent = joinUrl }
+
+  /* ---- scale ---- */
+  const fit = () => $('#stage').style.setProperty('--s', Math.min(innerWidth / 1600, innerHeight / 900));
+  addEventListener('resize', fit); fit();
+
+  /* ---- room state ---- */
+  let sid = store.get('wd_sid', null); if (!sid) { sid = rid(); store.set('wd_sid', sid) }
+  let S = fresh();
+  function fresh() { return {names: new Map(), votes: {}, words: [], asg: store.get('wd_asg_' + sid, {}), order: store.get('wd_ord_' + sid, []),
+    revealAt: store.get('wd_rev_' + sid, {}), bonus: store.get('wd_bon_' + sid, [0,0,0]), tvDone: store.get('wd_tv_' + sid, false), pairs: []} }
+  const persist = () => { store.set('wd_asg_' + sid, S.asg); store.set('wd_ord_' + sid, S.order); store.set('wd_rev_' + sid, S.revealAt); store.set('wd_bon_' + sid, S.bonus); store.set('wd_tv_' + sid, S.tvDone) };
+  let cur = Math.min(store.get('wd_cur', 0), slides.length - 1);
+  const did = rid(); let actT = Date.now(), standby = false;
+
+  const counts = () => { const c = [0,0,0]; Object.values(S.asg).forEach(t => c[t]++); return c };
+  function assign(pid) {
+    if (S.asg[pid] != null) return;
+    const c = counts(), m = Math.min(...c); S.asg[pid] = c.indexOf(m); S.order.push(pid); persist();
+  }
+  const caps = () => TEAMS.map((_, t) => S.order.find(p => S.asg[p] === t) || '');
+  const tmStr = () => Object.entries(S.asg).map(([p, t]) => p + '.' + t).join(',');
+  const members = t => S.order.filter(p => S.asg[p] === t);
+
+  function onMsg(m, ts) {
+    if (m.t === 'stage' && m.did && m.did !== did && (m.act || 0) > actT) { standby = true; return }
+    if (m.t === 'hello') { broadcast(); return }
+    if (m.sid !== sid) return;
+    if (m.t === 'join' && m.pid) {
+      const isNew = !S.names.has(m.pid); S.names.set(m.pid, String(m.name || 'Doctor').slice(0, 20));
+      if (S.asg[m.pid] == null) { assign(m.pid); if (!replay) { renderJoin(); renderTeams(); broadcast() } }
+      else if (isNew && !replay) { renderJoin(); renderTeams(); broadcast() }
+    } else if (m.t === 'vote' && Q[m.q] && m.pid) {
+      if (m.name) S.names.set(m.pid, String(m.name).slice(0, 20));
+      if (S.asg[m.pid] == null) assign(m.pid);
+      const ra = S.revealAt[m.q]; if (ra && ts > ra) return;
+      (S.votes[m.q] = S.votes[m.q] || {})[m.pid] = +m.a;
+      if (!replay) renderQ(m.q);
+    } else if (m.t === 'word' && m.pid) { const w = String(m.w || '').trim().slice(0, 24); if (w) { S.words.push(w); if (!replay) renderWords() } }
+  }
+  let replay = true; setTimeout(() => { replay = false; renderJoin(); renderTeams(); SCORED.concat('warm', 'r5_v').forEach(renderQ); renderWords(); go(cur) }, 2500);
+  const w = (m, ts) => onMsg(m, ts);
+  sub(w, ok => { const e = $('#liveCtrl'); e.classList.toggle('ok', ok); e.textContent = ok ? 'LIVE · ' + sid : 'OFFLINE' });
+
+  /* ---- scoring ---- */
+  function tally(q) {
+    const v = S.votes[q] || {}, c = Q[q].opts.map(() => 0);
+    Object.entries(v).forEach(([pid, a]) => { if (c[a] == null) return; if (Q[q].kind === 'tv' && S.asg[pid] === a) return; c[a]++ });
+    return {c, n: c.reduce((x, y) => x + y, 0), all: Object.keys(v).length};
+  }
+  function pts() {
+    const p = {};
+    SCORED.forEach(q => { if (!S.revealAt[q]) return; const wt = Q[q].w || 1;
+      Object.entries(S.votes[q] || {}).forEach(([pid, a]) => { if (a === Q[q].ans) p[pid] = (p[pid] || 0) + wt }) });
+    return p;
+  }
+  function teamScores() {
+    const p = pts(), t = [0,0,0];
+    Object.entries(p).forEach(([pid, v]) => { const k = S.asg[pid]; if (k != null) t[k] += v });
+    return t.map((v, i) => v + (S.bonus[i] || 0));
+  }
+
+  /* ---- render ---- */
+  function renderJoin() {
+    $('#cJoined').textContent = S.names.size;
+    $('#roster').innerHTML = [...S.names.entries()].slice(-30).map(([p, n]) => `<span style="background:${TEAMS[S.asg[p]]?.c || '#fff'};color:${TEAMS[S.asg[p]]?.t || '#000'}">${esc(n)}</span>`).join('');
+  }
+  function renderTeams() {
+    const c = counts(), cp = caps();
+    TEAMS.forEach((t, i) => {
+      $$(`[data-cnt="${i}"]`).forEach(e => e.textContent = c[i]);
+      $$(`[data-mem="${i}"]`).forEach(e => e.innerHTML = members(i).map(p => `<span class="${cp[i] === p ? 'cap' : ''}">${esc(S.names.get(p) || '…')}</span>`).join(''));
+    });
+  }
+  function renderQ(q) {
+    const s = slides.find(x => x.dataset.q === q); if (!s) return;
+    const Qd = Q[q], {c, n, all} = tally(q), rev = !!S.revealAt[q];
+    $$('[data-n]', s).forEach(e => e.textContent = Qd.kind === 'tv' ? all : all);
+    $$('[data-N]', s).forEach(e => e.textContent = S.names.size);
+    const poll = Qd.kind === 'poll', tv = Qd.kind === 'tv';
+    const mx = Math.max(...c, 0);
+    $$('[data-o]', s).forEach(e => {
+      const i = +e.dataset.o, p = n ? Math.round(c[i] / n * 100) : 0;
+      $('.pc', e).textContent = tv ? c[i] : p + '%'; $('.bar', e).style.width = p + '%';
+      e.classList.toggle('win', rev && (tv ? (c[i] === mx && mx > 0) : i === Qd.ans));
+      e.classList.toggle('dim', rev && (tv ? !(c[i] === mx && mx > 0) : (Qd.ans != null && i !== Qd.ans)));
+    });
+    $('.q-opts', s).classList.toggle('hide-dist', !poll && !rev);
+    s.classList.toggle('revealed', rev && !poll);
+    if (rev && Qd.ans != null) { $('[data-ans]', s).textContent = Qd.opts[Qd.ans]; $('[data-why]', s).textContent = Qd.why; $('[data-ru]', s).textContent = Qd.ru || '' }
+    if (rev && tv) { const ws = c.map((v, i) => v === mx && mx > 0 ? TEAMS[i].n : null).filter(Boolean);
+      $('[data-ans]', s).textContent = ws.join(' + ') || 'NO VOTES'; $('[data-why]', s).textContent = ws.length ? 'The winning team gets +3 bonus points!' : 'Nobody voted.' }
+  }
+  function renderWords() {
+    const f = {}; S.words.forEach(x => { const k = x.toLowerCase(); f[k] = f[k] || {w: x, n: 0}; f[k].n++ });
+    const arr = Object.values(f).sort((a, b) => b.n - a.n).slice(0, 40), mx = arr.length ? arr[0].n : 1;
+    $('#cloud').innerHTML = arr.length ? arr.map(o => `<span style="font-size:${Math.round(44 + 80 * o.n / mx)}px">${esc(o.w)}</span>`).join('') : `<span style="font-size:48px">Words appear here…</span>`;
+  }
+  function renderBoard(sl) {
+    const ts = teamScores(), mx = Math.max(1, ...ts), order = [0,1,2].sort((a, b) => ts[b] - ts[a]);
+    $$('.trow', sl).forEach(row => { const t = +row.dataset.t; $('.fill', row).style.width = (10 + ts[t] / mx * 90) + '%'; $('.sc', row).textContent = ts[t];
+      $('.rk', row).textContent = '#' + (order.indexOf(t) + 1) });
+    const P = pts(), top = [...S.names.keys()].map(p => [S.names.get(p), P[p] || 0, S.asg[p]]).sort((a, b) => b[1] - a[1]).slice(0, 5);
+    $('.mvp', sl).innerHTML = top.length ? top.map(([n, p, t], i) => `<li style="--tc:${TEAMS[t]?.c};--tt:${TEAMS[t]?.t}"><b>${i + 1}</b><span>${esc(n)}</span><em>${p}</em></li>`).join('') : '<li><span>No players yet</span></li>';
+    if (sl.id === 's-final') {
+      const best = Math.max(...ts), w = ts.map((v, i) => v === best ? i : -1).filter(i => i >= 0);
+      if (best > 0) { const nm = w.map(i => TEAMS[i].n).join(' & ');
+        $('#winTxt').textContent = (w.length > 1 ? 'IT IS A TIE: ' : 'WINNER: TEAM ') + nm + '!';
+        $('#winSb').innerHTML = burst('WINNER!<br><span style="font-size:36px">' + esc(nm) + '</span>', TEAMS[w[0]].c, TEAMS[w[0]].t, 360, 270) }
+    }
+  }
+
+  /* ---- pairs for Doctor's Office ---- */
+  function makePairs() {
+    const out = []; let k = 0;
+    [0,1,2].forEach(t => { const ms = members(t);
+      for (let i = 0; i < ms.length; i += 2) { const g = ms.slice(i, i + 2);
+        if (g.length === 1 && out.length && out[out.length - 1].t === t) out[out.length - 1].o = g[0];
+        else { out.push({t, a: g[0], b: g[1] || '', o: '', s: k % 6, s2: (k + 3) % 6}); k++ } } });
+    S.pairs = out;
+  }
+
+  /* ---- stage broadcast ---- */
+  function stageObj() {
+    const sl = slides[cur], st = sl.dataset.st || 'idle';
+    const o = {stage: st, tm: tmStr(), cap: caps()};
+    if (st === 'q') { const q = sl.dataset.q, Qd = Q[q], rev = !!S.revealAt[q], tv = Qd.kind === 'tv';
+      Object.assign(o, {q, kind: Qd.kind, prompt: Qd.prompt, head: Qd.head || '', opts: Qd.opts, w: Qd.w || 1,
+        reveal: rev ? (tv ? 9 : (Qd.ans != null ? Qd.ans : -1)) : -1});
+      if (tv && rev) o.tvc = tally(q).c;
+    }
+    if (st === 'duel') { makePairs(); o.pr = S.pairs.map(p => [p.t, p.a, p.b, p.o, p.s, p.s2]); const nm = {};
+      S.pairs.forEach(p => [p.a, p.b, p.o].forEach(x => { if (x) nm[x] = (S.names.get(x) || '').slice(0, 12) })); o.nm = nm }
+    if (st === 'board') { const t = teamScores(); o.ts = t; const P = pts(); o.top = [...S.names.keys()].map(p => [S.names.get(p).slice(0, 12), P[p] || 0, S.asg[p]]).sort((a, b) => b[1] - a[1]).slice(0, 3) }
+    if (st === 'word') o.prompt = Q.word.prompt;
+    return o;
+  }
+  let lastB = 0;
+  function broadcast() { if (standby || QUIET) return; lastB = Date.now(); pub({t: 'stage', sid, did, act: actT, ...stageObj()}) }
+  setInterval(() => { if (Date.now() - lastB > 9000) broadcast() }, 3000);
+  const touch = () => { actT = Date.now(); standby = false };
+
+  /* ---- timer ---- */
+  let tmr = null;
+  function startTimer(sec) {
+    clearInterval(tmr); const s = slides[cur];
+    const T = (sec || +s.dataset.tm || CFG.TIMER) * 1000;
+    const bar = $('.tb i', s), num = $('.tn', s), clock = $('[data-clock]', s), swap = $('[data-swap]', s);
+    if (swap) swap.classList.remove('on');
+    if (bar) { bar.style.transition = 'none'; bar.style.transform = 'scaleX(1)'; void bar.offsetWidth; bar.style.transition = `transform ${T / 1000}s linear`; bar.style.transform = 'scaleX(0)'; bar.style.background = '#000' }
+    const t0 = Date.now(); let swapped = false;
+    const show = left => { const txt = (s.dataset.tm >= 60 || clock) ? mmss(left) : String(left); if (num) num.textContent = txt; if (clock) clock.textContent = mmss(left) };
+    show(Math.ceil(T / 1000));
+    tmr = setInterval(() => { const left = Math.max(0, Math.ceil((T - (Date.now() - t0)) / 1000)); show(left);
+      if (bar && left <= 5) bar.style.background = '#ff0033';
+      if (swap && !swapped && s.dataset.type === 'duel' && left <= T / 2000) { swapped = true; swap.classList.add('on'); setTimeout(() => swap.classList.remove('on'), 2600) }
+      if (!left) clearInterval(tmr) }, 200);
+  }
+  function toast(t) { const e = $('#toast'); e.textContent = t; e.classList.remove('on'); void e.offsetWidth; e.classList.add('on') }
+
+  /* ---- navigation ---- */
+  function go(n) {
+    n = Math.max(0, Math.min(slides.length - 1, n));
+    const prev = slides[cur], moving = n !== cur;
+    $$('.slide.leaving').forEach(x => x.classList.remove('leaving'));
+    prev.classList.remove('active'); cur = n; store.set('wd_cur', cur);
+    if (moving) { prev.classList.add('leaving'); clearTimeout(prev._lt); prev._lt = setTimeout(() => prev.classList.remove('leaving'), 700) }
+    const s = slides[cur]; void s.offsetWidth; s.classList.add('active');
+    $('#progress').style.width = ((cur + 1) / slides.length * 100) + '%';
+    const left = slides.slice(cur).reduce((a, x) => a + (+x.dataset.min || 0), 0);
+    $('#cInfo').textContent = `${cur + 1} / ${slides.length} · ≈ ${Math.round(left)} min left`;
+    clearInterval(tmr);
+    if (s.id === 's-join') renderJoin();
+    if (s.id === 's-teams') renderTeams();
+    if (s.dataset.type === 'board' || s.id === 's-final') renderBoard(s);
+    if (s.id === 's-word') renderWords();
+    if (s.dataset.q) { renderQ(s.dataset.q); const Qd = Q[s.dataset.q]; if (Qd.ans != null && !S.revealAt[s.dataset.q]) startTimer(Qd.tm || CFG.TIMER) }
+    broadcast();
+  }
+  function reveal() {
+    const q = slides[cur].dataset.q; if (!q || Q[q].kind === 'poll') return;
+    if (S.revealAt[q]) return;
+    S.revealAt[q] = Date.now() + fbOff;
+    if (Q[q].kind === 'tv' && !S.tvDone) { const {c} = tally(q), mx = Math.max(...c); if (mx > 0) { c.forEach((v, i) => { if (v === mx) S.bonus[i] = (S.bonus[i] || 0) + 3 }); } S.tvDone = true }
+    persist(); clearInterval(tmr); renderQ(q); broadcast();
+  }
+  function bonus(t, d) { S.bonus[t] = (S.bonus[t] || 0) + d; persist(); toast((d > 0 ? '+' : '') + d + ' ' + TEAMS[t].n); const s = slides[cur]; if (s.dataset.type === 'board' || s.id === 's-final') renderBoard(s); broadcast() }
+  function resetRoom() {
+    sid = rid(); store.set('wd_sid', sid); S = fresh(); renderJoin(); renderTeams(); renderWords(); SCORED.concat('warm', 'r5_v').forEach(renderQ); go(cur);
+  }
+  let armT = null;
+  const act = c => {
+    touch();
+    if (c === 'next') go(cur + 1); else if (c === 'prev') go(cur - 1); else if (c === 'reveal') reveal(); else if (c === 'timer') startTimer();
+    else if (/^b[012]$/.test(c)) bonus(+c[1], 1);
+    else if (c === 'full') { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen().catch(() => {}) }
+    else if (c === 'reset') { const b = $('#btnReset');
+      if (!b.classList.contains('arm')) { b.classList.add('arm'); b.textContent = 'Press again to confirm'; clearTimeout(armT); armT = setTimeout(() => { b.classList.remove('arm'); b.textContent = 'Clear room' }, 3500) }
+      else { clearTimeout(armT); b.classList.remove('arm'); b.textContent = 'Clear room'; resetRoom() } }
+  };
+  $$('#ctrl [data-c]').forEach(b => b.addEventListener('click', e => { e.stopPropagation(); act(b.dataset.c) }));
+  addEventListener('keydown', e => {
+    if (e.target.closest('input,textarea')) return;
+    const k = e.key;
+    if (['ArrowRight', 'PageDown', ' ', 'Enter'].includes(k)) { e.preventDefault(); act('next') }
+    else if (['ArrowLeft', 'PageUp', 'Backspace'].includes(k)) { e.preventDefault(); act('prev') }
+    else if (/^[rк]$/i.test(k)) act('reveal');
+    else if (/^[tе]$/i.test(k)) act('timer');
+    else if (/^[fа]$/i.test(k)) act('full');
+    else if (/^Digit[123]$/.test(e.code)) { touch(); bonus(+e.code.slice(5) - 1, e.shiftKey ? -1 : 1) }
+    else if (k === 'Home') go(0); else if (k === 'End') go(slides.length - 1);
+  });
+  let sx = null; addEventListener('touchstart', e => sx = e.touches[0].clientX, {passive: true});
+  addEventListener('touchend', e => { if (sx == null) return; const d = e.changedTouches[0].clientX - sx; if (Math.abs(d) > 60) act(d < 0 ? 'next' : 'prev'); sx = null });
+  let hideT; addEventListener('mousemove', () => { $('#ctrl').classList.add('show'); clearTimeout(hideT); hideT = setTimeout(() => $('#ctrl').classList.remove('show'), 2200) });
+  go(cur);
+  window.__wd = {go, act, S: () => S, slides, sid: () => sid, msg: m => onMsg(m, Date.now())};
+}
+
+/* ======================= PHONE ======================= */
+function initPhone() {
+  let pid = store.get('wd_pid', null); if (!pid) { pid = rid(); store.set('wd_pid', pid) }
+  let name = store.get('wd_name', '');
+  let stage = null, sid = null, joinedSid = null, lastTs = 0, bestAct = 0, myTeam = null;
+  const my = () => store.get('wd_my_' + sid, {});
+  const setMy = (k, v) => { const m = my(); m[k] = v; store.set('wd_my_' + sid, m) };
+  const body = $('#pBody');
+  const parseTm = s => { const o = {}; (s || '').split(',').forEach(x => { const [p, t] = x.split('.'); if (p) o[p] = +t }); return o };
+
+  function head() {
+    const m = sid ? my() : {}; let pts = 0;
+    Object.keys(m).forEach(k => { if (k.startsWith('rev_') && m[k.slice(4)] === m[k]) pts += (m['w_' + k.slice(4)] || 1) });
+    const T = myTeam != null ? TEAMS[myTeam] : null, cap = stage && T && (stage.cap || [])[myTeam] === pid;
+    $('#pMast').style.setProperty('--mc', T ? T.c : '#ffd600'); $('#pMast').style.setProperty('--mt', T ? T.t : '#000');
+    $('#pTeam').textContent = T ? 'TEAM ' + T.n : 'WORD DOCTORS';
+    $('#pMe').innerHTML = name ? `${cap ? '★ CAPTAIN<br>' : ''}<b>${esc(name)}</b> · ${pts} pts` : 'player<br>-';
+    return pts;
+  }
+  function askName() {
+    body.innerHTML = `<div class="p-kick">Unit 8 review game</div><h1 class="p-q">What's your name, doctor?</h1>
+      <input class="p-in" id="nm" maxlength="20" autocomplete="name" placeholder="e.g. Aigerim" value="${esc(name)}">
+      <div class="p-err" id="nmErr"></div><button class="p-btn" id="nmGo">Join!</button>
+      <p class="p-note">Your name appears on the big screen. You will get a team automatically.</p>`;
+    const inp = $('#nm'), err = $('#nmErr');
+    inp.addEventListener('input', () => err.textContent = '');
+    const go = () => { const v = inp.value.trim(); if (!v) { err.textContent = 'Please type your name first'; inp.focus(); return }
+      name = v.slice(0, 20); store.set('wd_name', name); joinedSid = null; join(); render() };
+    $('#nmGo').onclick = go; inp.addEventListener('keydown', e => { if (e.key === 'Enter') go() });
+  }
+  function join() { if (sid && name && joinedSid !== sid) { joinedSid = sid; pub({t: 'join', sid, pid, name}) } }
+  const opt = (i, label, cls, extra = '') => `<button class="p-opt ${cls}${label.length > 24 ? ' lg' : ''}" data-a="${i}" ${extra}><i>${LET[i] || ''}</i>${esc(label)}</button>`;
+  const optCls = (n, i, kind, o0) => kind === 'tv' ? '' : (n === 2 ? (o0 === 'TRUE' ? ['c3', 'c0'][i] : ['c0', 'c1'][i]) : 'c' + i);
+
+  function teamFull() {
+    const T = TEAMS[myTeam];
+    body.innerHTML = '';
+    const d = document.createElement('div'); d.className = 'p-teamfull'; d.style.setProperty('--tc', T.c); d.style.setProperty('--tt', T.t);
+    d.innerHTML = `<div class="a">YOU ARE IN TEAM</div><div class="b">${T.n}</div><div class="z">GO TO: ${T.z}</div>
+      <p class="p-note" style="font-size:16px;color:inherit">${esc(T.fact)}</p><button id="tfGo">OK, LET'S PLAY!</button>`;
+    document.body.appendChild(d);
+    $('#tfGo').onclick = () => { d.remove(); setMy('seenTeam', 1); render() };
+  }
+
+  function render() {
+    const pts = head();
+    if (!name) return askName();
+    if (!stage) { body.innerHTML = `<div class="p-kick">Connecting…</div><h1 class="p-q">Joining the game…</h1><p class="p-note">Look at the big screen. The game appears here automatically.</p>`; return }
+    const tmap = parseTm(stage.tm); myTeam = tmap[pid] != null ? tmap[pid] : null; head();
+    if (myTeam == null) { body.innerHTML = `<div class="p-kick">Almost there</div><h1 class="p-q">Choosing your team…</h1><p class="p-note">If this takes more than 10 seconds, reload the page.</p>`; return }
+    if (!my().seenTeam && !document.querySelector('.p-teamfull')) return teamFull();
+    if (document.querySelector('.p-teamfull')) return;
+    const T = TEAMS[myTeam], st = stage;
+
+    if (st.stage === 'q') {
+      const m = my(), mine = m[st.q], rev = st.reveal, scored = st.kind === 'quiz' || st.kind === 'tf', tv = st.kind === 'tv';
+      if (rev >= 0 && !tv) { m['rev_' + st.q] = rev; m['w_' + st.q] = st.w || 1; store.set('wd_my_' + sid, m); head() }
+      const kick = st.kind === 'poll' ? 'Warm-up' : tv ? 'Vote for the best remedy' : 'Answer fast!';
+      let res = '';
+      if (tv && rev === 9) { const c = st.tvc || [], mx = Math.max(...c); res = `<p class="p-res ${c[myTeam] === mx && mx > 0 ? 'good' : ''}">${mx > 0 ? 'Winner: ' + c.map((v, i) => v === mx ? TEAMS[i].n : '').filter(Boolean).join(' + ') : 'No votes'}</p>` }
+      else if (rev >= 0 && !tv) res = `<p class="p-res ${mine === rev ? 'good' : mine == null ? '' : 'bad'}">${mine == null ? 'No answer this time' : mine === rev ? 'Correct! +' + (st.w || 1) : 'Not this time!'}</p>`;
+      else res = `<p class="p-note">${mine != null ? 'Locked in! You can change it until the answer is shown.' : 'Pick one answer.'}</p>`;
+      body.innerHTML = `<div class="p-kick">${kick}</div>
+        ${st.head ? `<h1 class="p-q it">${esc(st.head)}</h1><p class="p-sub">${esc(st.prompt)}</p>` : `<h1 class="p-q">${esc(st.prompt)}</h1>`}
+        <div>${st.opts.map((o, i) => { const own = tv && i === myTeam; const base = tv ? '' : optCls(st.opts.length, i, st.kind, st.opts[0]);
+          const st2 = tv ? `style="background:${TEAMS[i].c};color:${TEAMS[i].t}"` : '';
+          return `<button class="p-opt ${base}${mine === i ? ' sel' : ''}${rev >= 0 && !tv && rev === i ? ' ok' : ''}${rev >= 0 && !tv && rev !== i && scored ? ' no' : ''}${own ? ' own' : ''}" data-a="${i}" ${rev >= 0 || own ? 'disabled' : ''} ${st2}><i>${LET[i]}</i>${esc(o)}${own ? ' (your team)' : ''}</button>` }).join('')}</div>${res}`;
+      $$('[data-a]', body).forEach(b => b.onclick = () => { const a = +b.dataset.a; setMy(st.q, a); join(); pub({t: 'vote', sid, q: st.q, a, pid, name}); if (navigator.vibrate) navigator.vibrate(15); render() });
+      return;
+    }
+    if (st.stage === 'duel') {
+      const pr = (st.pr || []).find(p => p[1] === pid || p[2] === pid || p[3] === pid), nm = st.nm || {};
+      if (!pr) { body.innerHTML = `<div class="p-kick">Doctor's Office</div><h1 class="p-q">Finding your partner…</h1>`; return }
+      const [t, a, b, o, s1, s2] = pr, role = pid === a ? 'DOCTOR' : pid === b ? 'PATIENT' : 'OBSERVER';
+      const partner = pid === a ? nm[b] : pid === b ? nm[a] : '';
+      const doc = `<div class="p-card"><h3>Doctor tasks</h3><ul><li>Ask 3 questions about the <b>symptoms</b></li><li>Name the <b>condition</b></li><li>Give a <b>remedy</b> and explain: <b>because / so that</b></li><li>Use: relief · heal · harmless · recovery</li></ul></div>`;
+      const pat = s => `<div class="p-card"><h3>Patient card</h3><p>${esc(SCEN[s])}</p><p style="margin-top:8px">Don't understand? Say: <b>"Could you explain what you mean by…?"</b></p></div>`;
+      body.innerHTML = `<div class="p-kick">Round 4 · Doctor's Office</div>
+        <div class="p-big" style="color:${T.c};-webkit-text-stroke:3px #000;paint-order:stroke fill">${role}</div>
+        <p class="p-note" style="text-align:center;font-size:17px">${role === 'OBSERVER' ? 'You watch this pair' : 'Your partner: <b>' + esc(partner || '—') + '</b>'}</p>
+        ${role === 'DOCTOR' ? `<h3 class="p-q" style="font-size:22px;margin-top:14px">PART 1: you are the doctor</h3>${doc}<h3 class="p-q" style="font-size:22px">PART 2 (after SWAP): you are the patient</h3>${pat(s2)}`
+          : role === 'PATIENT' ? `<h3 class="p-q" style="font-size:22px;margin-top:14px">PART 1: you are the patient</h3>${pat(s1)}<h3 class="p-q" style="font-size:22px">PART 2 (after SWAP): you are the doctor</h3>${doc}`
+          : `<div class="p-card"><h3>Observer</h3><p>Count how many times they use <b>because</b> or <b>so that</b>, and how many times they ask for clarification. Tell the judges!</p></div>`}`;
+      return;
+    }
+    if (st.stage === 'board') {
+      const ts = st.ts || [0,0,0], order = [0,1,2].sort((a, b) => ts[b] - ts[a]);
+      body.innerHTML = `<div class="p-kick">Scoreboard</div><h1 class="p-q">Team ranking</h1>
+        ${order.map((t, i) => `<div class="p-rank ${t === myTeam ? 'me' : ''}" style="--tc:${TEAMS[t].c};--tt:${TEAMS[t].t}"><b>${i + 1}</b><span>${TEAMS[t].n}</span><em>${ts[t]}</em></div>`).join('')}
+        <p class="p-res ${order[0] === myTeam ? 'good' : ''}">You have ${pts} personal points</p>`;
+      return;
+    }
+    if (st.stage === 'word') {
+      const sent = my().wordSent;
+      body.innerHTML = `<div class="p-kick">Last question</div><h1 class="p-q">${esc(st.prompt)}</h1>
+        ${sent ? `<p class="p-res good">"${esc(sent)}" is on the screen!</p><button class="p-btn" id="wAgain" style="background:#000">Send another word</button>`
+          : `<input class="p-in" id="w" maxlength="24" placeholder="e.g. fun"><div class="p-err" id="wErr"></div><button class="p-btn" id="wGo">Send</button>`}`;
+      if (sent) $('#wAgain').onclick = () => { setMy('wordSent', null); render() };
+      else { const inp = $('#w'), err = $('#wErr'); inp.addEventListener('input', () => err.textContent = '');
+        const go = () => { const v = inp.value.trim(); if (!v) { err.textContent = 'Type one word first'; inp.focus(); return }
+          join(); pub({t: 'word', sid, pid, name, w: v.slice(0, 24)}); setMy('wordSent', v.slice(0, 24)); render() };
+        $('#wGo').onclick = go; inp.addEventListener('keydown', e => { if (e.key === 'Enter') go() }); }
+      return;
+    }
+    if (st.stage === 'teams') {
+      body.innerHTML = `<div class="p-kick">Find your team</div><div class="p-big" style="color:${T.c};-webkit-text-stroke:3px #000;paint-order:stroke fill;font-size:52px">TEAM<br>${T.n}</div>
+        <p class="p-res" style="background:#000;color:#fff">GO TO: ${T.z}</p><p class="p-note">Sit or stand with your team. The ★ captain speaks for the team in the pitch round.</p>`;
+      return;
+    }
+    if (st.stage === 'pitch') {
+      body.innerHTML = `<div class="p-kick">Pitch time</div><h1 class="p-q">Listen to every team's remedy</h1><p class="p-note">Soon you will vote for the best one. You cannot vote for your own team!</p>`;
+      return;
+    }
+    body.innerHTML = `<div class="p-kick">${esc(T.n)}</div><h1 class="p-q">Look at the big screen</h1><p class="p-note">The next question appears here automatically. You have ${pts} points.</p>`;
+  }
+
+  sub((m, ts) => {
+    if (m.t !== 'stage' || !m.sid) return;
+    if ((m.act || 0) < bestAct) return; bestAct = m.act || 0;
+    if (ts < lastTs) return; lastTs = ts;
+    const changed = !stage || m.sid !== sid || m.stage !== stage.stage || m.q !== stage.q || m.reveal !== stage.reveal || m.tm !== stage.tm || JSON.stringify(m.pr) !== JSON.stringify(stage.pr) || JSON.stringify(m.ts) !== JSON.stringify(stage.ts) || JSON.stringify(m.cap) !== JSON.stringify(stage.cap);
+    const newRoom = m.sid !== sid; sid = m.sid; stage = m; join(); if (changed) render();
+  }, ok => { const e = $('#pLive'); e.classList.toggle('ok', ok); $('span', e).textContent = ok ? 'connected' : 'reconnecting' }, 1);
+  render();
+  setTimeout(() => pub({t: 'hello'}), 800);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) pub({t: 'hello'}) });
+}
+}
+</script>
+</body>
+</html>
