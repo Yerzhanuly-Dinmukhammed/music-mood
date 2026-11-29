@@ -66,6 +66,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .q-bub .hd2{font:400 56px/1.1 var(--disp)}
 .q-bub .hd2.long{font-size:46px}
 .q-bub .hd2.xl{font-size:40px}
+.q-bub .hd2.emo{font-size:104px;line-height:1.05;letter-spacing:.08em}
 .q-opts{position:absolute;left:44px;top:420px;width:1010px;display:grid;grid-template-columns:1fr 1fr;gap:22px 24px}
 .q-opts.two{top:440px}
 .opt{position:relative;border:7px solid #000;box-shadow:9px 9px 0 #000;display:flex;align-items:center;gap:18px;padding:0 20px;min-height:140px;overflow:hidden;font:400 46px/1.05 var(--disp);text-transform:uppercase;letter-spacing:.03em;transition:transform .2s,opacity .3s}
@@ -331,6 +332,7 @@ const RN = {
   3:{n:'BECAUSE or SO?',    sub:'REASON · PURPOSE',              bg:'#00bfff', dc:'#ffffff', pc:'#ff0033', img:'aspirin', d:'because · since · so that. Reason or purpose?', min:4},
   4:{n:"DOCTOR'S OFFICE",   sub:'SPEAK IN PAIRS',                bg:'#ff0033', dc:'#ffd600', pc:'#00bfff', img:'steth',   d:'Your phone gives you a role. Talk like real doctors!', min:5},
   5:{n:"GRANDMA'S REMEDY",  sub:'TEAM PITCH + CROSS-TEAM VOTE',  bg:'#ff6600', dc:'#ffd600', pc:'#00cc44', img:'honey',   d:'Invent a funny remedy. Pitch it. Win the vote.', min:5},
+  7:{n:'EMOJI DECODE',      sub:'GUESS THE WORD FROM THE EMOJI',  bg:'#00cc44', dc:'#ffd600', pc:'#ff0033', img:'pills',   d:'Read the emojis. Guess the Unit 8 word!', min:3},
   6:{n:'BOSS ROUND',        sub:'TRUE or MYTH · DOUBLE POINTS',  bg:'#8b00ff', dc:'#ff69b4', pc:'#ffd600', img:'hands',   d:'Facts from the lectures. Every point counts x2.', min:4}
 };
 
@@ -350,6 +352,19 @@ const Q = {
         why:'Some scientists say the improvement after a placebo is just a coincidence.', ru:'coincidence = совпадение'},
   r1_5:{kind:'quiz', r:1, prompt:'Which word means…', head:'people who study something to find new facts', opts:['researchers','remedies','devices','symptoms'], ans:0,
         why:'Researchers study plants to find new drugs.', ru:'researchers = исследователи'},
+
+  r7_0:{kind:'quiz', r:7, emo:1, tm:20, prompt:'Guess the word', head:'🩹🤕🚑', opts:['injury','surgery','relief','device'], ans:0,
+        why:'An injury is damage to the body, for example a broken leg.', ru:'injury = травма'},
+  r7_1:{kind:'quiz', r:7, emo:1, tm:20, prompt:'Guess the word', head:'🏥🔪😷', opts:['recovery','surgery','symptoms','approval'], ans:1,
+        why:'Surgery is an operation to fix a problem inside the body.', ru:'surgery = операция'},
+  r7_2:{kind:'quiz', r:7, emo:1, tm:20, prompt:'Guess the word', head:'🍵🍯🤧', opts:['variables','poisonous','remedies','procedure'], ans:2,
+        why:'Tea with honey is a classic home remedy for a cold.', ru:'remedies = средства лечения'},
+  r7_3:{kind:'quiz', r:7, emo:1, tm:20, prompt:'Guess the word', head:'☠️🌿🍄', opts:['harmless','logical','constant','poisonous'], ans:3,
+        why:'Poisonous plants can make you very sick, but some become medicines.', ru:'poisonous = ядовитый'},
+  r7_4:{kind:'quiz', r:7, emo:1, tm:20, prompt:'Guess the word', head:'📱🔁😵', opts:['addicted','remarkable','specific','impressive'], ans:0,
+        why:'If you are addicted to your phone, you cannot stop using it.', ru:'addicted = зависимый'},
+  r7_5:{kind:'quiz', r:7, emo:1, tm:20, prompt:'Guess the word', head:'🔬📊🧪', opts:['devices','researchers','conditions','versions'], ans:1,
+        why:'Researchers run experiments and study data to find new facts.', ru:'researchers = исследователи'},
 
   r2_0:{kind:'quiz', r:2, prompt:'Which one does NOT belong?', head:'A ____ might be a symptom of an illness.', opts:['cough','placebo','headache','fever'], ans:1, img:'pills',
         why:'Cough, headache and fever are symptoms. A placebo is a treatment with no real medicine.', ru:'symptom = симптом, placebo = плацебо'},
@@ -409,6 +424,7 @@ const SCEN = [
 /* deck order */
 const DECK = [{t:'title'},{t:'join'},{t:'teams'},{t:'rules'},{t:'q',q:'warm'}];
 [1,2,3].forEach(r => { DECK.push({t:'intro', r}); RQ(r).forEach(q => DECK.push({t:'q', q})); if (r !== 2) DECK.push({t:'board', n:r === 1 ? 'AFTER ROUND 1' : 'AFTER ROUND 3'}); });
+DECK.push({t:'intro', r:7}); RQ(7).forEach(q => DECK.push({t:'q', q}));
 DECK.push({t:'intro', r:4}, {t:'duel'}, {t:'intro', r:5}, {t:'prep'}, {t:'pitch'}, {t:'q', q:'r5_v'}, {t:'board', n:'BEFORE THE BOSS'});
 DECK.push({t:'intro', r:6}); RQ(6).forEach(q => DECK.push({t:'q', q}));
 DECK.push({t:'final'}, {t:'word'}, {t:'end'});
@@ -476,7 +492,7 @@ function initDeck() {
       <div class="wrap">
         <div class="abs r" style="--i:0;left:70px;top:70px"><span class="badge">Unit 8 · Final review</span></div>
         <div class="hero r" style="--i:1"><div class="ttl">WORD<br>DOCTORS!</div></div>
-        <div class="sb1 r" style="--i:3">${burst('3 TEAMS<br>6 ROUNDS<br>1 CHAMPION', '#ff0033', '#fff', 440, 440)}</div>
+        <div class="sb1 r" style="--i:3">${burst('3 TEAMS<br>7 GAMES<br>1 CHAMPION', '#ff0033', '#fff', 440, 440)}</div>
         <div class="say bubble r" style="--i:4">Traditional &amp; modern medicine<small>Get your phone ready. Everybody plays!</small></div>
         ${ph('garden', 'tph r', '--i:5;', '#00bfff')}
       </div>`}),
@@ -520,7 +536,7 @@ function initDeck() {
       </div>`}),
     intro: d => { const R = RN[d.r]; return {cls:'s-intro', st:'idle', style:`--bg:${R.bg};--dc:${R.dc}`, min:R.min, html:`
       <div class="wrap">
-        <div class="in-r r" style="--i:0">${burst('ROUND<br><span style="font-size:96px">' + d.r + '</span>', '#fff', '#000', 230, 230)}</div>
+        <div class="in-r r" style="--i:0">${burst(d.r === 7 ? '<span style="font-size:34px">BONUS</span><br><span style="font-size:80px">🎲</span>' : 'ROUND<br><span style="font-size:96px">' + d.r + '</span>', '#fff', '#000', 230, 230)}</div>
         <div class="in-t"><div class="ttl r" style="--i:1">${esc(R.n)}</div></div>
         <div class="in-sub r" style="--i:2"><div class="bubble">${esc(R.d)}<small>${esc(R.sub)}${d.r === 6 ? '' : ' · ' + (RQ(d.r).length ? RQ(d.r).length + ' questions' : 'live round')}</small></div></div>
         ${ph(R.img, 'in-ph r', '--i:3;', R.pc)}
@@ -531,10 +547,10 @@ function initDeck() {
       const scored = q.ans != null;
       return {cls:'s-q', st:'q', q:d.q, style:`--bg:${R.bg};--dc:${R.dc}`, min:.6, html:`
       <div class="wrap">
-        <div class="hd"><span class="badge r" style="--i:0">${q.r ? 'Round ' + q.r + ' · ' + esc(R.n) : 'Warm-up'}</span>
+        <div class="hd"><span class="badge r" style="--i:0">${q.r ? (q.r === 7 ? 'Bonus' : 'Round ' + q.r) + ' · ' + esc(R.n) : 'Warm-up'}</span>
           ${q.r && q.kind !== 'tv' ? `<span class="tag r" style="--i:1" data-qn></span>` : ''}${q.w === 2 ? '<span class="badge r" style="--i:1;background:#ffd600;color:#000">x2</span>' : ''}<span class="sp"></span>
           ${scored ? `<div class="timer r" style="--i:2"><div class="tb"><i></i></div><span class="tn">${tmo}</span></div>` : ''}</div>
-        <div class="q-bub bubble r" style="--i:1">${q.head ? `<div class="pr">${esc(q.prompt)}</div><div class="hd2 ${long}">${esc(head)}</div>` : `<div class="hd2" style="font-size:60px">${esc(q.prompt)}</div>`}</div>
+        <div class="q-bub bubble r" style="--i:1">${q.head ? `<div class="pr">${esc(q.prompt)}</div><div class="hd2 ${long}${q.emo ? ' emo' : ''}">${esc(head)}</div>` : `<div class="hd2" style="font-size:60px">${esc(q.prompt)}</div>`}</div>
         <div class="q-opts ${two ? 'two' : ''} ${scored || q.kind === 'tv' ? 'hide-dist' : ''}">${q.opts.map((o, i) => {
           const c = q.kind === 'tv' ? '' : two ? (q.opts[0] === 'TRUE' || q.opts[0] === 'REASON' ? (q.opts[0] === 'TRUE' ? ['c3','c0'][i] : ['c0','c1'][i]) : 'c' + i) : 'c' + i;
           const st = q.kind === 'tv' ? `background:${TEAMS[i].c};color:${TEAMS[i].t}` : '';
@@ -627,7 +643,7 @@ function initDeck() {
     return el;
   });
   /* question counters per round */
-  [1,2,3,6].forEach(r => { const ids = RQ(r); ids.forEach((q, k) => { const s = slides.find(x => x.dataset.q === q), t = s && $('[data-qn]', s); if (t) t.textContent = (k + 1) + ' / ' + ids.length }) });
+  [1,2,3,6,7].forEach(r => { const ids = RQ(r); ids.forEach((q, k) => { const s = slides.find(x => x.dataset.q === q), t = s && $('[data-qn]', s); if (t) t.textContent = (k + 1) + ' / ' + ids.length }) });
 
   /* ---- QR ---- */
   const local = location.protocol === 'file:' && !CFG.PUBLIC_URL;
