@@ -573,16 +573,16 @@ const Q = {
   /* Раунд 3 · Письмо арендодателю (стена писем) */
   letter: {kind:'text', round:'Раунд 3 · Напиши арендодателю', prompt:'Квартира стоит 180 000 ₸, а ваш бюджет 160 000 ₸. Напишите арендодателю: контакт, просьба и заверение.',
            ph:'Добрый день! Вас беспокоит… Не могли бы вы… Гарантирую, что…'},
-  /* Раунд 4 · Найди ошибку */
-  r4a: {kind:'quiz', round:'Раунд 4 · Найди ошибку', prompt:'В каком предложении ошибка?',
+  /* Раунд 3 · Найди ошибку */
+  r4a: {kind:'quiz', round:'Раунд 3 · Найди ошибку', prompt:'В каком предложении ошибка?',
         head:'',
         opts:['Не могли бы вы показать квартиру?','Хотелось бы, чтобы вы позвонить мне.','Обещаю вернуть залог вовремя.','Мне нужно снять жильё до сентября.'], ans:1,
         why:'После «чтобы» нужно прошедшее время: «чтобы вы позвонили». Инфинитив здесь неверен.'},
-  r4b: {kind:'quiz', round:'Раунд 4 · Найди ошибку', prompt:'В каком предложении ошибка?',
+  r4b: {kind:'quiz', round:'Раунд 3 · Найди ошибку', prompt:'В каком предложении ошибка?',
         head:'',
         opts:['Я намерен подать заявку в «Наурыз».','Гарантирую, что оплата поступила завтра.','Подскажите, пожалуйста, цену.','К сожалению, мы не согласны с условиями.'], ans:1,
         why:'Заверение относится к будущему: «оплата поступит завтра». Прошедшее время не подходит.'},
-  r4c: {kind:'quiz', round:'Раунд 4 · Найди ошибку', prompt:'Какая конструкция вежливее?',
+  r4c: {kind:'quiz', round:'Раунд 3 · Найди ошибку', prompt:'Какая конструкция вежливее?',
         head:'Вы хотите попросить хозяина снизить аренду.',
         opts:['Снизьте аренду.','Не могли бы вы снизить аренду?','Вы должны снизить аренду.','Хочу, чтобы вы снизили аренду немедленно.'], ans:1,
         why:'«Не могли бы вы» + инфинитив — самая вежливая форма просьбы. Остальные звучат как приказ или требование.'},
@@ -703,11 +703,11 @@ function initDeck() {
   const gameIntro = `
   <section class="slide" data-sec="Практикум" data-min="0.3" data-stage="idle">
     <div style="display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:80px;height:100%;align-items:center">
-      <div><p class="kicker r">Практикум · Телефоны наготове</p><h1 class="display r" style="font-size:120px">Грамматика в деле</h1><p class="deckline r">Четыре раунда: определи интенцию, выбери конструкцию, напиши арендодателю и найди ошибку.</p></div>
+      <div><p class="kicker r">Практикум · Телефоны наготове</p><h1 class="display r" style="font-size:120px">Грамматика в деле</h1><p class="deckline r">Три раунда: определи интенцию, выбери конструкцию и найди ошибку.</p></div>
       <div class="r"><div class="box"><div class="label red" style="margin-bottom:14px">Правила</div>
         <p class="small" style="border-top:1px solid var(--rule);padding:10px 0">На каждый вопрос ${CFG.TIMER} секунд.</p>
         <p class="small" style="border-top:1px solid var(--rule);padding:10px 0">Ответ выбираете на телефоне, менять можно до конца времени.</p>
-        <p class="small" style="border-top:1px solid var(--rule);padding:10px 0">Верный ответ — 1 балл. В раунде 3 вы пишете письмо, баллов за него нет.</p></div>
+        <p class="small" style="border-top:1px solid var(--rule);padding:10px 0">Верный ответ — 1 балл.</p></div>
       <div style="display:flex;gap:22px;align-items:center;margin-top:24px"><div class="mini-qr" data-qr></div><p class="small">Ещё не зашли? Сканируйте код.</p></div></div>
     </div>
   </section>`;
@@ -715,7 +715,6 @@ function initDeck() {
   const R5 = ['r4a','r4b','r4c'];
   $('#slot-warm').outerHTML = pollSlide('warm', 'Первый вопрос · Залу', 1);
   $('#slot-game').outerHTML = gameIntro + R.map((q, i) => quizSlide(q, i, R.length + R5.length)).join('')
-    + textSlide('letter', 'Раунд 3 · Напиши арендодателю', 2.3)
     + R5.map((q, i) => quizSlide(q, R.length + i, R.length + R5.length)).join('');
   $('#slot-ask').outerHTML = textSlide('ask', 'Обратная связь · Вопросы', 1.5);
 
