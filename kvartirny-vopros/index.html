@@ -360,6 +360,7 @@ html.rd,html.rd body{height:auto}
 .agenda-link{position:fixed;right:14px;top:10px;z-index:102;font:700 12px/1 var(--sans);letter-spacing:.1em;color:#fff;background:rgba(26,26,26,.85);padding:8px 10px;text-decoration:none;opacity:0;transition:opacity .4s}
 .ctrl.show~.agenda-link,.agenda-link:hover{opacity:1}
 .rd .agenda-link{display:none}
+.mini-qr{display:none!important}
 </style>
 </head>
 <body>
@@ -729,7 +730,7 @@ function initDeck() {
         <p class="small" style="border-top:1px solid var(--rule);padding:10px 0">На каждый вопрос ${CFG.TIMER} секунд.</p>
         <p class="small" style="border-top:1px solid var(--rule);padding:10px 0">Ответ выбираете на телефоне, менять можно до конца времени.</p>
         <p class="small" style="border-top:1px solid var(--rule);padding:10px 0">Верный ответ — 1 балл.</p></div>
-      <div style="display:flex;gap:22px;align-items:center;margin-top:24px"><div class="mini-qr" data-qr></div><p class="small">Ещё не зашли? Сканируйте код.</p></div></div>
+      </div>
     </div>
   </section>`;
   const R = ['r1a','r1b','r1c','r1d','r2a','r2b','r2c','r2d','r2e'];
