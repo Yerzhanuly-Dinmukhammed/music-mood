@@ -241,7 +241,7 @@ figcaption b{font-style:normal;font-family:var(--sans);font-weight:700;letter-sp
 .ctrl{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);display:flex;gap:2px;align-items:center;background:rgba(26,26,26,.92);color:#f5f3f0;padding:6px;
   font:600 13px/1 var(--sans);letter-spacing:.06em;z-index:100;transition:opacity .4s;opacity:0}
 .ctrl.show,.ctrl:hover{opacity:1}
-.ctrl button{padding:9px 13px;color:#f5f3f0}
+.ctrl button,.ctrl a{padding:9px 13px;color:#f5f3f0;white-space:nowrap;text-decoration:none}
 .ctrl button:hover{background:#3a3a3a}
 .ctrl .sep{width:1px;height:20px;background:#555;margin:0 4px}
 .ctrl .info{padding:0 10px;color:#bbb;white-space:nowrap}
@@ -397,7 +397,7 @@ html.rd,html.rd body{height:auto}
         <h1 class="display r" style="font-size:92px">Достаньте телефоны</h1>
         <p class="deckline r">Отсканируйте QR-код и введите имя. Дальше вы голосуете и играете: баллы идут в личный зачёт, победителя назовём в конце урока.</p>
         <div class="r" style="display:flex;gap:60px;align-items:end;margin-top:40px">
-          <div><div class="counter" id="cJoined">0</div><div class="label">читателей в зале</div></div>
+          <div><div class="counter" id="cJoined">0</div><div class="label" id="cJoinedW">читателей в зале</div></div>
           <div class="names" id="joinNames" style="flex:1"></div>
         </div>
       </div>
@@ -412,32 +412,13 @@ html.rd,html.rd body{height:auto}
   <!-- 03 WARM-UP POLL (generated) -->
   <div id="slot-warm"></div>
 
-  <!-- CHEAT SHEET -->
-  <section class="slide" data-sec="Шпаргалка" data-min="2">
-    <div class="pg" style="justify-content:center">
-      <p class="kicker r">Шпаргалка · Грамматика публицистической речи</p>
-      <h2 class="h2 r" style="font-size:54px">Интенции и их конструкции</h2>
-      <div class="cols r" style="grid-template-columns:minmax(0,.85fr) minmax(0,1.3fr) minmax(0,.95fr);margin-top:22px">
-        <div>
-          <h3 class="colhead" style="font-size:26px">Контакт</h3>
-          <p class="small" style="font-size:24px">«Добрый день! Вас беспокоит…»<br>«Я по объявлению о квартире»<br>«Подскажите, пожалуйста…»</p>
-          <div class="label" style="margin-top:12px">обращение + вопрос</div>
-        </div>
-        <div>
-          <h3 class="colhead" style="font-size:26px">Регулирующие</h3>
-          <p class="small" style="font-size:23px;line-height:1.4"><b>Просьба:</b> «Не могли бы вы» + инфинитив<br><b>Пожелание:</b> «Хотелось бы, чтобы вы» + прошедшее время<br><b>Заверение:</b> «Обещаю / гарантирую» + инфинитив, будущее время<br><b>Обнадёживание:</b> «Не волнуйтесь, всё получится»<br><b>Возражение:</b> «Однако…», «К сожалению…», «Позвольте не согласиться»</p>
-        </div>
-        <div>
-          <h3 class="colhead" style="font-size:26px">Оценочные</h3>
-          <p class="small" style="font-size:24px"><b>Намерение:</b> «Я собираюсь / намерен» + инфинитив<br><b>Потребность:</b> «Мне необходимо / нужно» + инфинитив<br><b>Желание:</b> «Я хотел бы» + инфинитив</p>
-        </div>
-      </div>
-      <blockquote class="pull r" style="margin-top:24px;font-size:28px;padding-top:16px;padding-bottom:14px">Добрый день! Вас беспокоит Айдар. Не могли бы вы снизить цену на 10 тысяч? Гарантирую, что оплата будет вовремя.<cite>Контакт + просьба + заверение</cite></blockquote>
-    </div>
-  </section>
+  
 
   <!-- GAME (generated) -->
-  <div id="slot-game"></div>
+  <div id="slot-rules"></div>
+  <div id="slot-r1"></div>
+  <div id="slot-r2"></div>
+  <div id="slot-r3"></div>
 
   <!-- LEADERBOARD -->
   <section class="slide" id="s-board" data-sec="Лучшие читатели" data-min="0.4" data-stage="board">
@@ -448,22 +429,6 @@ html.rd,html.rd body{height:auto}
         <p class="deckline r">По числу верных ответов в практикуме.</p>
       </div>
       <ol class="lb r" id="board" style="margin:0;padding:0"></ol>
-    </div>
-  </section>
-
-  <!-- REFLECTION -->
-  <section class="slide" id="s-refl" data-sec="Рефлексия" data-min="1.5" data-stage="refl">
-    <div style="display:grid;grid-template-columns:420px minmax(0,1fr);gap:70px;height:100%">
-      <div style="display:flex;flex-direction:column">
-        <p class="kicker r">Рефлексия</p>
-        <h2 class="h2 r" style="font-size:52px">Одним словом: что нового вы узнали?</h2>
-        <p class="small r" style="margin-top:18px">Напишите слово на телефоне и оцените урок от 1 до 5.</p>
-        <div class="r" style="margin-top:auto;display:flex;gap:26px;align-items:end">
-          <div><div class="big-num" id="rateAvg" style="font-size:110px">0,0</div><div class="label" style="margin-top:8px">средняя оценка · <span id="rateN">0</span> голосов</div></div>
-          <div class="mini-qr" data-qr></div>
-        </div>
-      </div>
-      <div class="words r" id="words"></div>
     </div>
   </section>
 
@@ -493,9 +458,29 @@ html.rd,html.rd body{height:auto}
     </div>
   </section>
 
+  <!-- REFLECTION -->
+  <section class="slide" id="s-refl" data-sec="Рефлексия" data-min="1.5" data-stage="refl">
+    <div style="display:grid;grid-template-columns:420px minmax(0,1fr);gap:70px;height:100%">
+      <div style="display:flex;flex-direction:column">
+        <p class="kicker r">Рефлексия</p>
+        <h2 class="h2 r" style="font-size:52px">Одним словом: что нового вы узнали?</h2>
+        <p class="small r" style="margin-top:18px">Напишите слово на телефоне и оцените урок от 1 до 5.</p>
+        <div class="r" style="margin-top:44px;display:flex;gap:26px;align-items:end">
+          <div><div class="big-num" id="rateAvg" style="font-size:110px">0,0</div><div class="label" style="margin-top:8px">средняя оценка · <span id="rateN">0</span> <span id="rateW">голосов</span></div></div>
+          <div class="mini-qr" data-qr></div>
+        </div>
+      </div>
+      <div class="words r" id="words"></div>
+    </div>
+  </section>
+
   
 
-  <!-- QUESTIONS WALL (generated) -->
+  
+
+  
+
+  
   
 
   
@@ -513,8 +498,8 @@ html.rd,html.rd body{height:auto}
   <button data-c="reset" id="btnReset" title="Стереть все голоса">Очистить зал</button>
   <span class="sep"></span>
   <span class="live" id="liveCtrl" style="padding:0 10px;color:#bbb"><i></i><span>LIVE</span></span>
+  <span class="sep"></span><a href="plan.html" target="_blank">Ход практикума</a>
 </div>
-<a class="agenda-link" href="plan.html" target="_blank">Ход практикума</a>
 </div>
 
 <div id="phone" class="hidden">
@@ -634,6 +619,7 @@ const IMG = (f, w = 1400) => /^\d{9,}-[0-9a-f]{12}$/.test(f)
   ? `https://images.unsplash.com/photo-${f}?auto=format&fit=crop&w=${w}&q=75`
   : `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(f)}?width=${w}`;
 const LET = 'ABCDE';
+const pl = (n, a, b, c) => { const m = n % 10, h = n % 100; return m === 1 && h !== 11 ? a : m >= 2 && m <= 4 && (h < 10 || h >= 20) ? b : c };
 
 /* ======================= REALTIME: Firebase (primary) · ntfy.sh (fallback) ======================= */
 let fbDb = null, fbOff = 0;
@@ -685,7 +671,7 @@ function initDeck() {
     <div style="display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:80px;height:100%;align-items:center">
       <div><p class="kicker r">${esc(kick)}</p><h2 class="h2 r">${esc(Q[q].prompt)}</h2>
         <div class="r" style="display:flex;align-items:end;gap:28px;margin-top:40px"><div class="mini-qr" data-qr></div>
-        <div><div class="counter" style="font-size:90px" data-n>0</div><div class="label">ответов</div></div></div></div>
+        <div><div class="counter" style="font-size:90px" data-n>0</div><div class="label" data-nw>ответов</div></div></div></div>
       <div class="r">${optRows(q)}</div>
     </div>
   </section>`;
@@ -716,7 +702,7 @@ function initDeck() {
         <div class="r">${optRows(q)}</div>
         <div class="r" style="margin-top:auto;display:flex;align-items:end;gap:24px">
           <div class="mini-qr" data-qr></div>
-          <div style="flex:1"><div class="label"><span data-n>0</span> ответов</div><div class="timer" style="margin-top:12px"><div class="tb"><i></i></div><span class="tn">${CFG.TIMER}</span></div></div>
+          <div style="flex:1"><div class="label"><span data-n>0</span> <span data-nw>ответов</span></div><div class="timer" style="margin-top:12px"><div class="tb"><i></i></div><span class="tn">${CFG.TIMER}</span></div></div>
         </div>
       </div>
     </div>
@@ -733,11 +719,16 @@ function initDeck() {
       </div>
     </div>
   </section>`;
+  const EXPL_A = '\n  <section class="slide" data-sec="Объяснение · Интенции" data-min="2">\n    <div class="pg">\n      <p class="kicker r">Объяснение 1 · Перед раундом 1</p>\n      <h2 class="h2 r" style="font-size:60px">Интенция — это цель высказывания</h2>\n      <p class="deckline r" style="margin-top:10px">Что мы хотим сделать словами: начать разговор, попросить, убедить, возразить.</p>\n      <div class="cols r big-cols" style="grid-template-columns:repeat(3,minmax(0,1fr));margin-top:34px">\n        <div><div class="label red">Группа 1</div><h3 class="colhead" style="margin-top:8px">Контактоустанавливающие</h3>\n          <p class="small">Начинаем разговор.</p><p class="small" style="margin-top:10px"><i>«Добрый день! Я по объявлению».</i></p></div>\n        <div><div class="label red">Группа 2</div><h3 class="colhead" style="margin-top:8px">Регулирующие</h3>\n          <p class="small">Влияем на собеседника: <b>просьба, пожелание, заверение, обнадёживание, возражение</b>.</p><p class="small" style="margin-top:10px"><i>«Не волнуйтесь, всё успеем».</i></p></div>\n        <div><div class="label red">Группа 3</div><h3 class="colhead" style="margin-top:8px">Оценочные</h3>\n          <p class="small">Говорим о себе: <b>намерение, потребность, желание</b>.</p><p class="small" style="margin-top:10px"><i>«Мне необходимо жильё».</i></p></div>\n      </div>\n      <p class="small r" style="margin-top:34px;border-top:3px solid var(--ink);padding-top:14px"><b>Маркеры возражения:</b> «однако», «к сожалению», «позвольте не согласиться».</p>\n    </div>\n  </section>\n';
+  const EXPL_B = '\n  <section class="slide" data-sec="Объяснение · Конструкции" data-min="2">\n    <div class="pg">\n      <p class="kicker r">Объяснение 2 · Перед раундами 2 и 3</p>\n      <h2 class="h2 r" style="font-size:60px">Какая форма глагола нужна</h2>\n      <table class="r" style="border-collapse:collapse;width:100%;margin-top:26px">\n<tr><td style="padding:13px 0;border-bottom:1px solid var(--rule);font:700 27px/1.2 var(--serif)">Не могли бы вы …</td><td style="padding:13px 16px;border-bottom:1px solid var(--rule);font:700 18px/1.2 var(--sans);letter-spacing:.06em;color:var(--red);text-transform:uppercase">+ инфинитив</td><td style="padding:13px 0;border-bottom:1px solid var(--rule);font:italic 400 24px/1.3 var(--serif);color:var(--body)">«…снизить цену?» · просьба</td></tr><tr><td style="padding:13px 0;border-bottom:1px solid var(--rule);font:700 27px/1.2 var(--serif)">Прошу …</td><td style="padding:13px 16px;border-bottom:1px solid var(--rule);font:700 18px/1.2 var(--sans);letter-spacing:.06em;color:var(--red);text-transform:uppercase">+ инфинитив</td><td style="padding:13px 0;border-bottom:1px solid var(--rule);font:italic 400 24px/1.3 var(--serif);color:var(--body)">«…вернуть залог» · просьба</td></tr><tr><td style="padding:13px 0;border-bottom:1px solid var(--rule);font:700 27px/1.2 var(--serif)">Хотелось бы, чтобы вы …</td><td style="padding:13px 16px;border-bottom:1px solid var(--rule);font:700 18px/1.2 var(--sans);letter-spacing:.06em;color:var(--red);text-transform:uppercase">+ прошедшее время</td><td style="padding:13px 0;border-bottom:1px solid var(--rule);font:italic 400 24px/1.3 var(--serif);color:var(--body)">«…подписали договор» · пожелание</td></tr><tr><td style="padding:13px 0;border-bottom:1px solid var(--rule);font:700 27px/1.2 var(--serif)">Гарантирую, что …</td><td style="padding:13px 16px;border-bottom:1px solid var(--rule);font:700 18px/1.2 var(--sans);letter-spacing:.06em;color:var(--red);text-transform:uppercase">+ будущее время</td><td style="padding:13px 0;border-bottom:1px solid var(--rule);font:italic 400 24px/1.3 var(--serif);color:var(--body)">«…оплата поступит» · заверение</td></tr><tr><td style="padding:13px 0;border-bottom:1px solid var(--rule);font:700 27px/1.2 var(--serif)">Я собираюсь / намерен …</td><td style="padding:13px 16px;border-bottom:1px solid var(--rule);font:700 18px/1.2 var(--sans);letter-spacing:.06em;color:var(--red);text-transform:uppercase">+ инфинитив</td><td style="padding:13px 0;border-bottom:1px solid var(--rule);font:italic 400 24px/1.3 var(--serif);color:var(--body)">«…купить квартиру» · намерение</td></tr><tr><td style="padding:13px 0;border-bottom:1px solid var(--rule);font:700 27px/1.2 var(--serif)">Мне нужно / необходимо …</td><td style="padding:13px 16px;border-bottom:1px solid var(--rule);font:700 18px/1.2 var(--sans);letter-spacing:.06em;color:var(--red);text-transform:uppercase">+ инфинитив</td><td style="padding:13px 0;border-bottom:1px solid var(--rule);font:italic 400 24px/1.3 var(--serif);color:var(--body)">«…снять жильё» · потребность</td></tr><tr><td style="padding:13px 0;border-bottom:1px solid var(--rule);font:700 27px/1.2 var(--serif)">Я хотел бы …</td><td style="padding:13px 16px;border-bottom:1px solid var(--rule);font:700 18px/1.2 var(--sans);letter-spacing:.06em;color:var(--red);text-transform:uppercase">+ инфинитив</td><td style="padding:13px 0;border-bottom:1px solid var(--rule);font:italic 400 24px/1.3 var(--serif);color:var(--body)">«…снять квартиру» · желание</td></tr>\n      </table>\n    </div>\n  </section>\n';
   const R = ['r1a','r1b','r1c','r1d','r2a','r2b','r2c','r2d','r2e'];
   const R5 = ['r4a','r4b','r4c'];
   $('#slot-warm').outerHTML = pollSlide('warm', 'Первый вопрос · Залу', 1);
-  $('#slot-game').outerHTML = gameIntro + R.map((q, i) => quizSlide(q, i, R.length + R5.length)).join('')
-    + R5.map((q, i) => quizSlide(q, R.length + i, R.length + R5.length)).join('');
+  const ALL = [...R, ...R5], qs = q => quizSlide(q, ALL.indexOf(q), ALL.length);
+  $('#slot-rules').outerHTML = gameIntro;
+  $('#slot-r1').outerHTML = EXPL_A + R.slice(0, 4).map(qs).join('');
+  $('#slot-r2').outerHTML = EXPL_B + R.slice(4).map(qs).join('');
+  $('#slot-r3').outerHTML = R5.map(qs).join('');
 
   /* ---- static fills ---- */
   $$('[data-cfg]').forEach(e => e.textContent = CFG[e.dataset.cfg] || '');
@@ -798,7 +789,7 @@ function initDeck() {
 
   /* ---- render ---- */
   function renderJoin() {
-    $('#cJoined').textContent = S.names.size;
+    $('#cJoined').textContent = S.names.size; $('#cJoinedW').textContent = pl(S.names.size,'читатель','читателя','читателей') + ' в зале';
     $('#joinNames').innerHTML = [...S.names.values()].slice(-24).map(n => `<span>${esc(n)}</span>`).join('');
   }
   function tally(q) { const v = Object.values(S.votes[q] || {}), c = Q[q].opts.map(() => 0); v.forEach(a => { if (c[a] != null) c[a]++ }); return {c, n: v.length} }
@@ -812,7 +803,7 @@ function initDeck() {
       return;
     }
     const {c, n} = tally(q), rev = S.revealed.has(q), ans = Q[q].ans;
-    $$('[data-n]', s).forEach(e => e.textContent = n);
+    $$('[data-n]', s).forEach(e => e.textContent = n); $$('[data-nw]', s).forEach(e => e.textContent = pl(n,'ответ','ответа','ответов'));
     $$('[data-o]', s).forEach(e => {
       const i = +e.dataset.o, p = n ? Math.round(c[i] / n * 100) : 0;
       $('.pc', e).textContent = p + '%'; $('.bar i', e).style.width = p + '%';
@@ -832,7 +823,7 @@ function initDeck() {
   }
   function renderRefl() {
     const v = Object.values(S.votes.rate || {});
-    $('#rateN').textContent = v.length; $('#rateAvg').textContent = v.length ? (v.reduce((a, b) => a + b + 1, 0) / v.length).toFixed(1).replace('.', ',') : '0,0';
+    $('#rateN').textContent = v.length; $('#rateW').textContent = pl(v.length,'голос','голоса','голосов'); $('#rateAvg').textContent = v.length ? (v.reduce((a, b) => a + b + 1, 0) / v.length).toFixed(1).replace('.', ',') : '0,0';
     const f = {}; S.words.forEach(w => { const k = w.toLowerCase(); f[k] = f[k] || {w, n: 0}; f[k].n++ });
     const arr = Object.values(f).sort((a, b) => b.n - a.n).slice(0, 40), mx = arr.length ? arr[0].n : 1;
     $('#words').innerHTML = arr.length ? arr.map(o => `<span style="font-size:${Math.round(30 + 66 * o.n / mx)}px">${esc(o.w)}</span>`).join('')
@@ -923,7 +914,7 @@ function initDeck() {
   });
   let sx = null; addEventListener('touchstart', e => sx = e.touches[0].clientX, {passive: true});
   addEventListener('touchend', e => { if (sx == null || RD()) return; const d = e.changedTouches[0].clientX - sx; if (Math.abs(d) > 60) act(d < 0 ? 'next' : 'prev'); sx = null });
-  let hideT; addEventListener('mousemove', () => { $('#ctrl').classList.add('show'); clearTimeout(hideT); hideT = setTimeout(() => $('#ctrl').classList.remove('show'), 2200) });
+  let hideT; addEventListener('mousemove', e => { if (e.clientY < innerHeight - 130) return; $('#ctrl').classList.add('show'); clearTimeout(hideT); hideT = setTimeout(() => $('#ctrl').classList.remove('show'), 2200) });
 
   renderRefl(); go(cur);
 }
