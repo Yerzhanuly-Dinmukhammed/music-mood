@@ -384,9 +384,9 @@ html.rd,html.rd body{height:auto}
   <section class="slide" data-sec="Спецвыпуск" data-min="0.7">
     <div class="t-grid" style="grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);height:calc(100% - 64px)">
       <div class="left">
-        <p class="kicker r">Практикум · Мой дом. Квартирный вопрос</p>
-        <h1 class="display r" style="font-size:96px">Грамматика публицистического стиля</h1>
-        <p class="deckline r">Интенции и конструкции: как просить, убеждать и возражать. Все примеры — о жилье.</p>
+        <p class="kicker r">Практическое задание · Мой дом</p>
+        <h1 class="display r" style="font-size:104px">Квартирный вопрос: проверим себя</h1>
+        <p class="deckline r">Тест для зала: что вы знаете о жилье в Казахстане? Отвечаем с телефонов.</p>
         <div class="issue r">
           <span class="tag">Практикум</span>
           <span class="byline">Подготовила: <b data-cfg="authors"></b></span>
@@ -398,7 +398,7 @@ html.rd,html.rd body{height:auto}
         <figure class="c3"><div class="ph" data-img="Astana,_capital_of_Kazakhstan_05.jpg"></div><span>Астана · Wikimedia Commons</span></figure>
       </div>
     </div>
-    <div class="ticker"><b>ФОРМУЛЫ</b><div class="tt" id="ticker"></div></div>
+    <div class="ticker"><b>ЦИФРЫ</b><div class="tt" id="ticker"></div></div>
   </section>
 
   <!-- 02 JOIN -->
@@ -568,73 +568,66 @@ const FIREBASE = {                // same project as the music-mood site (public
 const Q = {
   warm: {kind:'poll', prompt:'Где вы будете жить через 5 лет после выпуска?',
          opts:['У родителей','Сниму жильё','Куплю в ипотеку','Получу жильё по госпрограмме','Пока не знаю']},
-  /* Раунд 1 · Определи интенцию */
-  r1a: {kind:'quiz', round:'Раунд 1 · Определи интенцию', prompt:'Какая это интенция?',
-        head:'Добрый день! Я по объявлению о квартире на Абая.',
-        opts:['Контакт','Просьба','Возражение','Намерение'], ans:0,
-        why:'Это контакт: приветствие и объяснение, зачем звоним. Так начинается разговор.'},
-  r1b: {kind:'quiz', round:'Раунд 1 · Определи интенцию', prompt:'Какая это интенция?',
-        head:'Не волнуйтесь, мы всё успеем оформить до конца месяца.',
-        opts:['Просьба','Обнадёживание','Желание','Возражение'], ans:1,
-        why:'Обнадёживание: мы успокаиваем собеседника и обещаем благополучный исход.'},
-  r1c: {kind:'quiz', round:'Раунд 1 · Определи интенцию', prompt:'Какая это интенция?',
-        head:'Однако цена выше, чем в соседнем доме.',
-        opts:['Заверение','Потребность','Возражение','Контакт'], ans:2,
-        why:'Возражение. Маркеры: «однако», «к сожалению», «позвольте не согласиться».'},
-  r1d: {kind:'quiz', round:'Раунд 1 · Определи интенцию', prompt:'Какая это интенция?',
-        head:'Мне необходимо жильё рядом с университетом.',
-        opts:['Намерение','Желание','Потребность','Пожелание'], ans:2,
-        why:'Потребность. Конструкция «мне необходимо / нужно» + инфинитив или существительное.'},
-  /* Раунд 2 · Выбери конструкцию */
-  r2a: {kind:'quiz', round:'Раунд 2 · Выбери конструкцию', prompt:'Просьба: выберите верную форму',
-        head:'Не могли бы вы ___ цену на десять тысяч?',
-        opts:['снизили','снизить','снизите','снижая'], ans:1,
-        why:'«Не могли бы вы» + инфинитив: «снизить». Просьба звучит вежливо.'},
-  r2b: {kind:'quiz', round:'Раунд 2 · Выбери конструкцию', prompt:'Пожелание: выберите верную форму',
-        head:'Хотелось бы, чтобы вы ___ договор до пятницы.',
-        opts:['подпишете','подписать','подписали','подписывайте'], ans:2,
-        why:'После «чтобы» глагол ставится в прошедшем времени: «чтобы вы подписали».'},
-  r2c: {kind:'quiz', round:'Раунд 2 · Выбери конструкцию', prompt:'Заверение: выберите верную форму',
-        head:'Гарантирую, что оплата ___ вовремя.',
-        opts:['поступила','поступит','поступать','поступила бы'], ans:1,
-        why:'Заверение направлено в будущее: «оплата поступит». Конструкции: «обещаю, гарантирую» + будущее время или инфинитив.'},
-  r2d: {kind:'quiz', round:'Раунд 2 · Выбери конструкцию', prompt:'Намерение: выберите верную форму',
-        head:'Я собираюсь ___ квартиру в ипотеку.',
-        opts:['купил','купить','куплю бы','покупал'], ans:1,
-        why:'«Я собираюсь / намерен» + инфинитив: «собираюсь купить».'},
-  r2e: {kind:'quiz', round:'Раунд 2 · Выбери конструкцию', prompt:'Желание: выберите верную форму',
-        head:'Я хотел бы ___ эту квартиру на полгода.',
-        opts:['снимаю','снял','снять','сниму'], ans:2,
-        why:'«Я хотел бы» + инфинитив: «снять». Желание звучит мягко и вежливо.'},
-  /* Раунд 3 · Письмо арендодателю (стена писем) */
-  letter: {kind:'text', round:'Раунд 3 · Напиши арендодателю', prompt:'Квартира стоит 180 000 ₸, а ваш бюджет 160 000 ₸. Напишите арендодателю: контакт, просьба и заверение.',
-           ph:'Добрый день! Вас беспокоит… Не могли бы вы… Гарантирую, что…'},
-  /* Раунд 3 · Найди ошибку */
-  r4a: {kind:'quiz', round:'Раунд 3 · Найди ошибку', prompt:'В каком предложении ошибка?',
-        head:'',
-        opts:['Не могли бы вы показать квартиру?','Хотелось бы, чтобы вы позвонить мне.','Обещаю вернуть залог вовремя.','Мне нужно снять жильё до сентября.'], ans:1,
-        why:'После «чтобы» нужно прошедшее время: «чтобы вы позвонили». Инфинитив здесь неверен.'},
-  r4b: {kind:'quiz', round:'Раунд 3 · Найди ошибку', prompt:'В каком предложении ошибка?',
-        head:'',
-        opts:['Я намерен подать заявку в «Наурыз».','Гарантирую, что оплата поступила завтра.','Подскажите, пожалуйста, цену.','К сожалению, мы не согласны с условиями.'], ans:1,
-        why:'Заверение относится к будущему: «оплата поступит завтра». Прошедшее время не подходит.'},
-  r4c: {kind:'quiz', round:'Раунд 3 · Найди ошибку', prompt:'Какая конструкция вежливее?',
-        head:'Вы хотите попросить хозяина снизить аренду.',
-        opts:['Снизьте аренду.','Не могли бы вы снизить аренду?','Вы должны снизить аренду.','Хочу, чтобы вы снизили аренду немедленно.'], ans:1,
-        why:'«Не могли бы вы» + инфинитив — самая вежливая форма просьбы. Остальные звучат как приказ или требование.'},
+  r1a: {kind:'quiz', round:'Раунд 1 · Цифры', prompt:'Сколько?',
+        head:'Сколько квадратных метров жилья приходится на одного жителя Казахстана?',
+        opts:['Менее 23 кв. м', 'Около 39 кв. м', 'Около 50 кв. м', 'Около 70 кв. м'], ans:0,
+        why:'Менее 23 кв. м. Для сравнения: в Германии 39 кв. м, в Великобритании 70.'},
+  r1b: {kind:'quiz', round:'Раунд 1 · Цифры', prompt:'Сколько?',
+        head:'Какая доля семей в Казахстане живёт по 5 человек и более?',
+        opts:['5%', '12%', '26%', '50%'], ans:2,
+        why:'26% домохозяйств, то есть больше четверти. Отсюда фраза «ютятся в тесных квартирках».'},
+  r1c: {kind:'quiz', round:'Раунд 1 · Цифры', prompt:'Где?',
+        head:'В какой стране самая низкая доля людей, живущих в собственном жилье?',
+        opts:['Казахстан', 'Румыния', 'Германия', 'Швейцария'], ans:3,
+        why:'Швейцария: 41,6%. В Казахстане 86,8%, в Румынии 95,8%. Низкий процент не значит бедность: там принято снимать.'},
+  r1d: {kind:'quiz', round:'Раунд 1 · Цифры', prompt:'Сколько?',
+        head:'Требуется 2 600 бетонщиков. Сколько выпускают колледжи?',
+        opts:['15', '203', '1 200', '2 600'], ans:0,
+        why:'Всего 15 выпускников. Нехватка строителей и рост цен на материалы удорожают жильё.'},
+  r2a: {kind:'quiz', round:'Раунд 2 · Программы', prompt:'Что означает название?',
+        head:'Что означают цифры в программе «5-20-25»?',
+        opts:['5 лет, 20 комнат, 25 домов', 'Ставка 5%, взнос 20%, срок 25 лет', '5 детей, 20 лет стажа, 25 лет возраста', 'Взнос 5%, ставка 20%, 25 лет'], ans:1,
+        why:'Ставка 5% годовых, первоначальный взнос 20%, срок до 25 лет.'},
+  r2b: {kind:'quiz', round:'Раунд 2 · Программы', prompt:'Какое жильё?',
+        head:'Какое жильё можно купить по ипотеке «7-20-25»?',
+        opts:['Любое', 'Только вторичное', 'Только первичное (новостройки)', 'Только частный дом'], ans:2,
+        why:'Только первичное жильё. Программа действует до конца 2029 года.'},
+  r2c: {kind:'quiz', round:'Раунд 2 · Программы', prompt:'Для кого?',
+        head:'Для кого программа «Нурлы жер» предлагала аренду с правом выкупа по учебному тексту?',
+        opts:['Для студентов', 'Для врачей и учителей', 'Для пенсионеров', 'Для иностранцев'], ans:1,
+        why:'Для врачей и учителей: 3,1% годовых, аренда около 55 тыс. ₸ в месяц.'},
+  r2d: {kind:'quiz', round:'Раунд 2 · Программы', prompt:'Верно ли?',
+        head:'Арендное жильё для молодёжи можно потом выкупить.',
+        opts:['Да, через 3 года', 'Да, сразу', 'Нет, это аренда без выкупа', 'Только с ипотекой'], ans:2,
+        why:'Нет: аренда без выкупа, на 3 года, для молодёжи до 35 лет без собственного жилья.'},
+  r3a: {kind:'quiz', round:'Раунд 3 · Дом и слово', prompt:'Чья фраза?',
+        head:'«Квартирный вопрос только испортил их». Кто это сказал?',
+        opts:['Остап Бендер', 'Воланд', 'Шерлок Холмс', 'Евгений Онегин'], ans:1,
+        why:'Воланд в романе Булгакова «Мастер и Маргарита». Автор статьи напоминает её читателю.'},
+  r3b: {kind:'quiz', round:'Раунд 3 · Дом и слово', prompt:'Что это?',
+        head:'Шанырак — это…',
+        opts:['Дверь юрты', 'Купол юрты, символ дома и рода', 'Ковёр', 'Очаг'], ans:1,
+        why:'Шанырак — купольный круг юрты, символ семьи и дома. «Шаңырағың биік болсын» — пусть твой дом будет высоким.'},
+  r3c: {kind:'quiz', round:'Раунд 3 · Дом и слово', prompt:'Смысл пословицы',
+        head:'«Дом построить — не шапку на голову надеть».',
+        opts:['Дом строить дорого', 'Важное дело требует труда и времени', 'Шапка важнее дома', 'Дом можно построить быстро'], ans:1,
+        why:'Серьёзное дело нельзя сделать наспех: на дом нужны силы, время и расчёт.'},
+  r3d: {kind:'quiz', round:'Раунд 3 · Дом и слово', prompt:'Сколько?',
+        head:'Сколько значений у слова «дом» в словаре современного русского языка?',
+        opts:['1', '3', '6', '10'], ans:2,
+        why:'Шесть: здание, жильё, семья, династия, учреждение, заведение.'},
   film: {kind:'poll', prompt:'Кто в эпизоде прав: зять или бабушка?', opts:['Зять','Бабушка','Оба по-своему','Никто']},
   ask: {kind:'text', prompt:'Какие вопросы у вас остались после урока?', ph:'Напишите вопрос группе'},
   rate: {kind:'rate', prompt:'Насколько понятным был урок?', opts:['1','2','3','4','5']},
   word: {kind:'word', prompt:'Одним словом: что нового вы узнали?'}
 };
-const SCORED = ['r1a','r1b','r1c','r1d','r2a','r2b','r2c','r2d','r2e','r4a','r4b','r4c'];
+const SCORED = ['r1a','r1b','r1c','r1d','r2a','r2b','r2c','r2d','r3a','r3b','r3c','r3d'];
 const TICK = [
-  ['Просьба','«Не могли бы вы» + инфинитив'],
-  ['Пожелание','«Хотелось бы, чтобы» + прошедшее время'],
-  ['Заверение','«Гарантирую, что» + будущее время'],
-  ['Намерение','«Я собираюсь» + инфинитив'],
-  ['Возражение','«однако», «к сожалению»'],
-  ['Желание','«Я хотел бы» + инфинитив']
+  ['23 кв. м','на одного жителя Казахстана приходится менее'],
+  ['86,8%','домохозяйств живут в собственном жилье'],
+  ['26%','семей живут по 5 человек и более'],
+  ['7-20-25','ипотека на новостройки'],
+  ['15 из 2 600','бетонщиков: выпуск против вакансий']
 ];
 const OWN = [['Казахстан',86.8,1],['Россия',89,0],['Среднее по ЕС',69.8,0],['Германия',50.4,0],['Швейцария',41.6,0]];
 
@@ -740,7 +733,7 @@ function initDeck() {
   const gameIntro = `
   <section class="slide" data-sec="Практикум" data-min="0.3" data-stage="idle">
     <div style="display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:80px;height:100%;align-items:center">
-      <div><p class="kicker r">Практикум · Телефоны наготове</p><h1 class="display r" style="font-size:120px">Грамматика в деле</h1><p class="deckline r">Три раунда: определи интенцию, выбери конструкцию и найди ошибку.</p></div>
+      <div><p class="kicker r">Практикум · Телефоны наготове</p><h1 class="display r" style="font-size:120px">Тест по теме</h1><p class="deckline r">Три раунда: цифры, жилищные программы, дом и слово.</p></div>
       <div class="r"><div class="box"><div class="label red" style="margin-bottom:14px">Правила</div>
         <p class="small" style="border-top:1px solid var(--rule);padding:10px 0">На каждый вопрос ${CFG.TIMER} секунд.</p>
         <p class="small" style="border-top:1px solid var(--rule);padding:10px 0">Ответ выбираете на телефоне, менять можно до конца времени.</p>
@@ -748,10 +741,9 @@ function initDeck() {
       </div>
     </div>
   </section>`;
-  const EXPL_A = '\n  <section class="slide" data-sec="Объяснение · Интенции" data-min="2">\n    <div class="pg">\n      <p class="kicker r">Объяснение 1 · Перед раундом 1</p>\n      <h2 class="h2 r" style="font-size:60px">Интенция — это цель высказывания</h2>\n      <p class="deckline r" style="margin-top:10px">Что мы хотим сделать словами: начать разговор, попросить, убедить, возразить.</p>\n      <div class="cols r big-cols" style="grid-template-columns:repeat(3,minmax(0,1fr));margin-top:34px">\n        <div><div class="label red">Группа 1</div><h3 class="colhead" style="margin-top:8px">Контактоустанавливающие</h3>\n          <p class="small">Начинаем разговор.</p><p class="small" style="margin-top:10px"><i>«Добрый день! Я по объявлению».</i></p></div>\n        <div><div class="label red">Группа 2</div><h3 class="colhead" style="margin-top:8px">Регулирующие</h3>\n          <p class="small">Влияем на собеседника: <b>просьба, пожелание, заверение, обнадёживание, возражение</b>.</p><p class="small" style="margin-top:10px"><i>«Не волнуйтесь, всё успеем».</i></p></div>\n        <div><div class="label red">Группа 3</div><h3 class="colhead" style="margin-top:8px">Оценочные</h3>\n          <p class="small">Говорим о себе: <b>намерение, потребность, желание</b>.</p><p class="small" style="margin-top:10px"><i>«Мне необходимо жильё».</i></p></div>\n      </div>\n      <p class="small r" style="margin-top:34px;border-top:3px solid var(--ink);padding-top:14px"><b>Маркеры возражения:</b> «однако», «к сожалению», «позвольте не согласиться».</p>\n    </div>\n  </section>\n';
-  const EXPL_B = '\n  <section class="slide" data-sec="Объяснение · Конструкции" data-min="2">\n    <div class="pg">\n      <p class="kicker r">Объяснение 2 · Перед раундами 2 и 3</p>\n      <h2 class="h2 r" style="font-size:60px">Какая форма глагола нужна</h2>\n      <table class="r" style="border-collapse:collapse;width:100%;margin-top:26px">\n<tr><td style="padding:13px 0;border-bottom:1px solid var(--rule);font:700 27px/1.2 var(--serif)">Не могли бы вы …</td><td style="padding:13px 16px;border-bottom:1px solid var(--rule);font:700 18px/1.2 var(--sans);letter-spacing:.06em;color:var(--red);text-transform:uppercase">+ инфинитив</td><td style="padding:13px 0;border-bottom:1px solid var(--rule);font:italic 400 24px/1.3 var(--serif);color:var(--body)">«…снизить цену?» · просьба</td></tr><tr><td style="padding:13px 0;border-bottom:1px solid var(--rule);font:700 27px/1.2 var(--serif)">Прошу …</td><td style="padding:13px 16px;border-bottom:1px solid var(--rule);font:700 18px/1.2 var(--sans);letter-spacing:.06em;color:var(--red);text-transform:uppercase">+ инфинитив</td><td style="padding:13px 0;border-bottom:1px solid var(--rule);font:italic 400 24px/1.3 var(--serif);color:var(--body)">«…вернуть залог» · просьба</td></tr><tr><td style="padding:13px 0;border-bottom:1px solid var(--rule);font:700 27px/1.2 var(--serif)">Хотелось бы, чтобы вы …</td><td style="padding:13px 16px;border-bottom:1px solid var(--rule);font:700 18px/1.2 var(--sans);letter-spacing:.06em;color:var(--red);text-transform:uppercase">+ прошедшее время</td><td style="padding:13px 0;border-bottom:1px solid var(--rule);font:italic 400 24px/1.3 var(--serif);color:var(--body)">«…подписали договор» · пожелание</td></tr><tr><td style="padding:13px 0;border-bottom:1px solid var(--rule);font:700 27px/1.2 var(--serif)">Гарантирую, что …</td><td style="padding:13px 16px;border-bottom:1px solid var(--rule);font:700 18px/1.2 var(--sans);letter-spacing:.06em;color:var(--red);text-transform:uppercase">+ будущее время</td><td style="padding:13px 0;border-bottom:1px solid var(--rule);font:italic 400 24px/1.3 var(--serif);color:var(--body)">«…оплата поступит» · заверение</td></tr><tr><td style="padding:13px 0;border-bottom:1px solid var(--rule);font:700 27px/1.2 var(--serif)">Я собираюсь / намерен …</td><td style="padding:13px 16px;border-bottom:1px solid var(--rule);font:700 18px/1.2 var(--sans);letter-spacing:.06em;color:var(--red);text-transform:uppercase">+ инфинитив</td><td style="padding:13px 0;border-bottom:1px solid var(--rule);font:italic 400 24px/1.3 var(--serif);color:var(--body)">«…купить квартиру» · намерение</td></tr><tr><td style="padding:13px 0;border-bottom:1px solid var(--rule);font:700 27px/1.2 var(--serif)">Мне нужно / необходимо …</td><td style="padding:13px 16px;border-bottom:1px solid var(--rule);font:700 18px/1.2 var(--sans);letter-spacing:.06em;color:var(--red);text-transform:uppercase">+ инфинитив</td><td style="padding:13px 0;border-bottom:1px solid var(--rule);font:italic 400 24px/1.3 var(--serif);color:var(--body)">«…снять жильё» · потребность</td></tr><tr><td style="padding:13px 0;border-bottom:1px solid var(--rule);font:700 27px/1.2 var(--serif)">Я хотел бы …</td><td style="padding:13px 16px;border-bottom:1px solid var(--rule);font:700 18px/1.2 var(--sans);letter-spacing:.06em;color:var(--red);text-transform:uppercase">+ инфинитив</td><td style="padding:13px 0;border-bottom:1px solid var(--rule);font:italic 400 24px/1.3 var(--serif);color:var(--body)">«…снять квартиру» · желание</td></tr>\n      </table>\n    </div>\n  </section>\n';
-  const R = ['r1a','r1b','r1c','r1d','r2a','r2b','r2c','r2d','r2e'];
-  const R5 = ['r4a','r4b','r4c'];
+  const EXPL_A = '', EXPL_B = '';
+  const R = ['r1a','r1b','r1c','r1d','r2a','r2b','r2c','r2d'];
+  const R5 = ['r3a','r3b','r3c','r3d'];
   $('#slot-warm').outerHTML = pollSlide('warm', 'Первый вопрос · Залу', 1);
   const ALL = [...R, ...R5], qs = q => quizSlide(q, ALL.indexOf(q), ALL.length);
   $('#slot-rules').outerHTML = gameIntro;
