@@ -467,16 +467,9 @@ html.rd,html.rd body{height:auto}
   </section>
 
   <!-- QUESTIONS WALL (generated) -->
-  <div id="slot-ask"></div>
+  
 
-  <!-- CLOSING -->
-  <section class="slide" data-sec="Последняя полоса" data-min="0.5">
-    <div style="display:flex;flex-direction:column;justify-content:center;height:100%">
-      <p class="kicker r">Последняя полоса</p>
-      <h1 class="display r" style="font-size:96px">Спасибо за игру!</h1>
-      <p class="deckline r">Победитель — в таблице лидеров. Вопросы по теме есть?</p>
-    </div>
-  </section>
+  
 
 </div>
 <div class="ctrl" id="ctrl">
@@ -716,7 +709,6 @@ function initDeck() {
   $('#slot-warm').outerHTML = pollSlide('warm', 'Первый вопрос · Залу', 1);
   $('#slot-game').outerHTML = gameIntro + R.map((q, i) => quizSlide(q, i, R.length + R5.length)).join('')
     + R5.map((q, i) => quizSlide(q, R.length + i, R.length + R5.length)).join('');
-  $('#slot-ask').outerHTML = textSlide('ask', 'Обратная связь · Вопросы', 1.5);
 
   /* ---- static fills ---- */
   $$('[data-cfg]').forEach(e => e.textContent = CFG[e.dataset.cfg] || '');
